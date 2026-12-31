@@ -9,7 +9,14 @@ import { FiArrowRight, FiArrowUpRight } from "react-icons/fi";
 import { Link } from "react-router-dom";
 import "./projects.css";
 
-const ShowcaseCard = ({ project, index, isActive, onBecomeVisible, registerRef, t }) => {
+const ShowcaseCard = ({
+  project,
+  index,
+  isActive,
+  onBecomeVisible,
+  registerRef,
+  t,
+}) => {
   const cardRef = useRef(null);
   const motionSafe = useMotionSafe();
 
@@ -21,7 +28,7 @@ const ShowcaseCard = ({ project, index, isActive, onBecomeVisible, registerRef, 
   // Gentle counter-tilt & vertical glide matching the reference video's stacked cards
   const baseTilt = index % 2 === 0 ? -1.4 : 1.4;
   const rotate = useTransform(scrollYProgress, [0, 1], [baseTilt, 0]);
-  const y = useTransform(scrollYProgress, [0, 1], [24, 0]);
+  const y = useTransform(scrollYProgress, [0, 1], [20, 0]);
 
   useEffect(() => {
     registerRef(project.id, cardRef.current);
@@ -34,15 +41,15 @@ const ShowcaseCard = ({ project, index, isActive, onBecomeVisible, registerRef, 
       className={`work-card${isActive ? " work-card--active" : ""}`}
       style={motionSafe ? { rotate, y } : undefined}
       onViewportEnter={() => onBecomeVisible(project.id)}
-      viewport={{ amount: 0.45 }}
+      viewport={{ amount: 0.5 }}
     >
       <div className="work-card__top">
         <div className="work-card__meta">
           <span className="work-card__index">
             {String(index + 1).padStart(2, "0")}
           </span>
-          <span className="work-card__year">{project.year}</span>
           <span className="work-card__badge">{project.categoryLabel}</span>
+          <span className="work-card__year">{project.year}</span>
         </div>
 
         <div className="work-card__icon-links">
@@ -92,47 +99,38 @@ const ShowcaseCard = ({ project, index, isActive, onBecomeVisible, registerRef, 
       <div className="work-card__body">
         <div className="work-card__title-row">
           <h3 className="work-card__title">{project.title}</h3>
-          <span className="work-card__status">{project.status}</span>
+          <Link to={`/details/${project.id}`} className="work-card__detail-link">
+            <span>{t("projects.caseStudyLink")}</span>
+            <FiArrowRight aria-hidden="true" />
+          </Link>
         </div>
 
         <p className="work-card__tagline">{project.tagline}</p>
 
-        <div className="work-card__case-mini">
-          <div className="work-card__case-item">
-            <span className="work-card__case-label">
-              {t("projects.labels.problem")}
-            </span>
-            <p>{project.caseStudy.problem}</p>
-          </div>
-          <div className="work-card__case-item">
-            <span className="work-card__case-label">
-              {t("projects.labels.outcome")}
-            </span>
-            <p>{project.caseStudy.outcome}</p>
-          </div>
+        {/* Compact Problem/Outcome summary shown on mobile where sticky rail is hidden */}
+        <div className="work-card__mobile-case">
+          <p>
+            <strong>{t("projects.labels.problem")}:</strong>{" "}
+            {project.caseStudy.problem}
+          </p>
+          <p>
+            <strong>{t("projects.labels.outcome")}:</strong>{" "}
+            {project.caseStudy.outcome}
+          </p>
         </div>
 
-        <div className="work-card__footer">
-          <ul className="work-card__tech" aria-label={t("projectDetails.techStack")}>
-            {project.tech.slice(0, 4).map((tech) => (
-              <li key={tech} className="work-card__chip">
-                {tech}
-              </li>
-            ))}
-            {project.tech.length > 4 && (
-              <li className="work-card__chip work-card__chip--more">
-                +{project.tech.length - 4}
-              </li>
-            )}
-          </ul>
-
-          <div className="work-card__actions">
-            <Link to={`/details/${project.id}`} className="work-card__detail-link">
-              <span>{t("projects.caseStudyLink")}</span>
-              <FiArrowRight aria-hidden="true" />
-            </Link>
-          </div>
-        </div>
+        <ul className="work-card__tech" aria-label={t("projectDetails.techStack")}>
+          {project.tech.slice(0, 3).map((tech) => (
+            <li key={tech} className="work-card__chip">
+              {tech}
+            </li>
+          ))}
+          {project.tech.length > 3 && (
+            <li className="work-card__chip work-card__chip--more">
+              +{project.tech.length - 3}
+            </li>
+          )}
+        </ul>
       </div>
     </motion.article>
   );
@@ -178,7 +176,7 @@ const Projects = () => {
           <p className="work-subtitle">{t("projects.subtitle")}</p>
         </header>
 
-        {/* ── Left Column: Stacked Dark Project Cards ── */}
+        {/* ── Left Column: Compact Dark Showcase Cards ── */}
         <div className="work-cards">
           {projectsData.map((project, index) => (
             <ShowcaseCard
@@ -244,6 +242,14 @@ const Projects = () => {
               <div className="work-casestudy">
                 <div className="work-casestudy__row">
                   <span className="work-casestudy__label">
+                    {t("projects.labels.problem")}
+                  </span>
+                  <p className="work-casestudy__text">
+                    {activeProject.caseStudy.problem}
+                  </p>
+                </div>
+                <div className="work-casestudy__row">
+                  <span className="work-casestudy__label">
                     {t("projects.labels.approach")}
                   </span>
                   <p className="work-casestudy__text">
@@ -252,10 +258,10 @@ const Projects = () => {
                 </div>
                 <div className="work-casestudy__row">
                   <span className="work-casestudy__label">
-                    {t("projects.labels.implementation")}
+                    {t("projects.labels.outcome")}
                   </span>
                   <p className="work-casestudy__text">
-                    {activeProject.caseStudy.implementation}
+                    {activeProject.caseStudy.outcome}
                   </p>
                 </div>
 

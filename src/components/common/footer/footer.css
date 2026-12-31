@@ -137,25 +137,27 @@
 
 /* ── Oversized Full-Width Wordmark ── */
 .dark-footer__wordmark-wrap {
+  container-type: inline-size;
   width: 100%;
   max-width: var(--container-max-width);
   margin-inline: auto;
   padding-inline: var(--page-gutter);
   padding-top: clamp(2.5rem, 6vw, 4.5rem);
-  overflow: hidden;
+  padding-bottom: clamp(1.75rem, 4vw, 3rem);
+  overflow: visible;
   user-select: none;
 }
 
 .dark-footer__wordmark {
   font-family: var(--font-display);
-  font-size: clamp(2.45rem, 11.4vw, 9.6rem);
+  font-size: clamp(1.85rem, 9.6cqw, 7.6rem);
   font-weight: 800;
-  letter-spacing: -0.05em;
-  line-height: 0.82;
+  letter-spacing: -0.045em;
+  line-height: 0.96;
   color: #ffffff;
   text-align: center;
   white-space: nowrap;
-  margin-bottom: -0.06em;
+  margin: 0;
 }
 
 /* ── Mobile Recomposition ── */
@@ -179,7 +181,12 @@
     grid-column: span 2;
   }
 
+  .dark-footer__wordmark-wrap {
+    padding-top: 2.25rem;
+    padding-bottom: 1.75rem;
+  }
+
   .dark-footer__wordmark {
-    font-size: clamp(2rem, 11.5vw, 3.6rem);
+    font-size: clamp(1.75rem, 10.2cqw, 3.4rem);
   }
 }

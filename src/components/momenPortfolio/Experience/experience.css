@@ -63,16 +63,28 @@
     box-shadow var(--transition-fast);
 }
 
-.exp-tab:hover {
+.exp-tab:hover:not(.exp-tab--active) {
+  background: var(--surface-sunken);
   border-color: var(--border-strong);
   color: var(--title-color);
 }
 
-.exp-tab--active {
+.exp-tab--active,
+.exp-tab--active:hover,
+.exp-tab--active:focus-visible {
   background: var(--title-color);
   border-color: var(--title-color);
   color: var(--bg-primary-color);
   box-shadow: var(--shadow-sm);
+}
+
+.exp-tab--active:hover {
+  opacity: 0.92;
+}
+
+.exp-tab--active .exp-tab__name,
+.exp-tab--active .exp-tab__period {
+  color: var(--bg-primary-color);
 }
 
 .exp-tab__mono {

@@ -1,10 +1,12 @@
 import { useMotionSafe } from "@hooks/use-motion-pref";
+// eslint-disable-next-line no-unused-vars
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import "./splash.css";
 
-const HOLD_MS = 280;
+const HOLD_MS = 260;
+const FALLBACK_DISMISS_MS = 2200;
 const SESSION_KEY = "mh-splash-shown";
 
 const shouldPlay = () => {
@@ -40,7 +42,15 @@ const SplashScreen = () => {
       return undefined;
     }
 
-    return () => window.clearTimeout(holdTimerRef.current);
+    const fallbackTimer = window.setTimeout(
+      () => setVisible(false),
+      FALLBACK_DISMISS_MS
+    );
+
+    return () => {
+      window.clearTimeout(holdTimerRef.current);
+      window.clearTimeout(fallbackTimer);
+    };
   }, [motionSafe, visible]);
 
   const handleTaglineComplete = () => {
@@ -61,8 +71,8 @@ const SplashScreen = () => {
             motionSafe
               ? {
                   opacity: 0,
-                  y: "-1.5%",
-                  transition: { duration: 0.6, ease: [0.76, 0, 0.24, 1] },
+                  y: "-2%",
+                  transition: { duration: 0.52, ease: [0.76, 0, 0.24, 1] },
                 }
               : { opacity: 0, transition: { duration: 0 } }
           }
@@ -70,11 +80,11 @@ const SplashScreen = () => {
           <div className="splash__stage">
             <motion.span
               className="splash__mark"
-              initial={motionSafe ? { opacity: 0, scale: 0.94 } : false}
+              initial={motionSafe ? { opacity: 0, scale: 0.92 } : false}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.46, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
             >
-              M.
+              MH.
             </motion.span>
 
             <motion.p
@@ -82,8 +92,8 @@ const SplashScreen = () => {
               initial={motionSafe ? { opacity: 0, y: 10 } : false}
               animate={{ opacity: 1, y: 0 }}
               transition={{
-                delay: 0.68,
-                duration: 0.42,
+                delay: 0.28,
+                duration: 0.38,
                 ease: [0.22, 1, 0.36, 1],
               }}
             >
@@ -95,8 +105,8 @@ const SplashScreen = () => {
               initial={motionSafe ? { scaleX: 0 } : false}
               animate={{ scaleX: 1 }}
               transition={{
-                delay: 1.4,
-                duration: 0.42,
+                delay: 0.56,
+                duration: 0.36,
                 ease: [0.22, 1, 0.36, 1],
               }}
             />
@@ -107,8 +117,8 @@ const SplashScreen = () => {
               animate={{ opacity: 1, y: 0 }}
               onAnimationComplete={handleTaglineComplete}
               transition={{
-                delay: 2.1,
-                duration: 0.42,
+                delay: 0.78,
+                duration: 0.34,
                 ease: [0.22, 1, 0.36, 1],
               }}
             >
