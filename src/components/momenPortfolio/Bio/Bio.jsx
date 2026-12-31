@@ -1,9 +1,9 @@
 // eslint-disable-next-line no-unused-vars
+
+import CountUp from "@components/common/count-up/CountUp";
+import { Section } from "@design-system";
 import { motion } from "motion/react";
 import { Trans, useTranslation } from "react-i18next";
-
-import { Section } from "@design-system";
-import CountUp from "@components/common/count-up/CountUp";
 import "./bio.css";
 
 const containerVariants = {

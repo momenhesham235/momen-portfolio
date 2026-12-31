@@ -1,40 +1,39 @@
 /**
  * Theme Initialization Script
- * 
- * This script runs BEFORE React hydrates to prevent FOUC (Flash of Unstyled Content).
- * It reads the theme from localStorage and applies it to the DOM immediately.
- * 
- * CRITICAL: This must be a blocking script in <head> to prevent flash.
+ *
+ * Runs BEFORE React hydrates to prevent FOUC.
+ * Defaults to the editorial light canvas matching the reference portfolio,
+ * while respecting any explicit theme toggle saved in localStorage.
  */
 
 (function initTheme() {
-  const THEME_STORAGE_KEY = "theme";
-  const THEME_DARK = "dark";
-  const THEME_LIGHT = "light";
+  var THEME_STORAGE_KEY = "mh-editorial-theme";
+  var THEME_DARK = "dark";
+  var THEME_LIGHT = "light";
+  var stored = null;
+  var theme = THEME_LIGHT;
+  var parsed = null;
+  var candidate = null;
 
   try {
-    // Read from localStorage
-    const stored = localStorage.getItem(THEME_STORAGE_KEY);
-    
-    let theme = THEME_DARK; // Default theme
-    
+    stored = localStorage.getItem(THEME_STORAGE_KEY);
+
     if (stored) {
       try {
-        // Parse Zustand's persisted state structure
-        const parsed = JSON.parse(stored);
-        theme = parsed.state?.theme || THEME_DARK;
-      } catch (parseError) {
-        // If parsing fails, use default
-        theme = THEME_DARK;
+        parsed = JSON.parse(stored);
+        candidate = parsed?.state?.theme;
+        if (candidate === THEME_DARK || candidate === THEME_LIGHT) {
+          theme = candidate;
+        }
+      } catch (_parseError) {
+        theme = THEME_LIGHT;
       }
     }
 
-    // Apply theme immediately to prevent flash
     document.documentElement.className = theme;
     document.documentElement.setAttribute("data-theme", theme);
-  } catch (error) {
-    // Fallback to dark theme if anything fails
-    document.documentElement.className = THEME_DARK;
-    document.documentElement.setAttribute("data-theme", THEME_DARK);
+  } catch (_error) {
+    document.documentElement.className = THEME_LIGHT;
+    document.documentElement.setAttribute("data-theme", THEME_LIGHT);
   }
 })();

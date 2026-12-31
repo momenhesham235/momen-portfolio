@@ -1,5 +1,5 @@
-import { useCallback, useRef } from "react";
 import { useMotionValue, useSpring } from "motion/react";
+import { useCallback, useRef } from "react";
 
 import { usePointerMotion } from "./use-motion-pref";
 

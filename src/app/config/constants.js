@@ -29,14 +29,15 @@ export const TOAST_DURATION = 5000;
 export const TOAST_POSITION = "top-right";
 
 // Theme
-export const THEME_STORAGE_KEY = "theme";
+export const THEME_STORAGE_KEY = "mh-editorial-theme";
 export const THEME_DARK = "dark";
 export const THEME_LIGHT = "light";
 
 // Meta
-export const SITE_NAME = "Momen Hesham | Software Engineer";
+export const SITE_NAME =
+  "Momen Hesham — Software Engineer | Building Scalable Digital Products";
 export const SITE_DESCRIPTION =
-  "Portfolio of Momen Hesham, showcasing projects built with React, Next.js, and MERN stack.";
+  "Software Engineer building scalable web and mobile products with a product mindset. Selected work, engineering experience, and verified milestones.";
 export const SITE_URL = "https://momen-portfolio-ten.vercel.app/";
 export const SITE_IMAGE = `${SITE_URL}Momen_Hesham.png`;
 
@@ -52,4 +53,3 @@ export const SOCIAL_LINKS = {
   email: "hmomen235@gmail.com",
   whatsapp: "201062749282",
 };
-

@@ -1,7 +1,6 @@
-import { useCallback, useState } from "react";
-import { motion } from "motion/react";
-
 import { useMotionSafe } from "@hooks/use-motion-pref";
+import { motion } from "motion/react";
+import { useCallback, useState } from "react";
 import "./reveal.css";
 
 /**

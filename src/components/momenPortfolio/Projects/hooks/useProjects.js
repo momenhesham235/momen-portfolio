@@ -1,9 +1,9 @@
-import { useCallback, useMemo, useState } from "react";
-import { projectsData, optionsSelect } from "@constants/myProject";
 import {
-  PROJECTS_PER_PAGE,
   PROJECTS_LOAD_MORE_INCREMENT,
+  PROJECTS_PER_PAGE,
 } from "@app/config/constants";
+import { optionsSelect, projectsData } from "@constants/myProject";
+import { useCallback, useMemo, useState } from "react";
 
 const useProjects = () => {
   const [activeFilter, setActiveFilter] = useState("all");

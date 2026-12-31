@@ -11,70 +11,66 @@
 }
 
 /* ─────────────────────────────────────────────────────────────────────────────
-   DESIGN TOKENS — CSS CUSTOM PROPERTIES
+   EDITORIAL DESIGN TOKENS — LIGHT GALLERY CANVAS + OBSIDIAN DARK FOOTER
 
-   Accent is authored as raw RGB *channels* (`--accent-rgb`) rather than a
-   finished color. Every glow, tint, ring and border in the app is then written
-   as `rgb(var(--accent-rgb) / <alpha>)`, so re-theming the whole site — light
-   mode included — is a single three-number edit instead of ~50 hardcoded rgba()
-   literals that silently drift out of sync with the theme.
-
-   The channels MUST stay space-separated. `rgb()` accepts either the legacy
-   comma form `rgb(r, g, b)` or the modern slash form `rgb(r g b / a)`, but
-   never a mix: writing the token as `214, 168, 74` expands the ~90 tinted
-   declarations across the app into `rgb(214, 168, 74 / 0.3)`, which is invalid
-   and drops to the property's initial value. That failure is near-silent —
-   backgrounds fall back to transparent and borders to currentColor, so the
-   layout is untouched and only the colour quietly goes missing.
-
-   60-30-10 rule:
-     60% → primary dark backgrounds & surfaces (--bg-*, --surface-*)
-     30% → secondary neutral / supporting      (--border-*, --subtitle-*)
-     10% → accent gold interactions            (--accent-*)
+   Defaults to the crisp gallery-white aesthetic from the reference portfolio
+   (#FAFAFB canvas, #FFFFFF hairline cards, #111113 ink, #0A0A0C dark footer)
+   while keeping full `.dark` overrides for visitors who toggle dark mode.
 ───────────────────────────────────────────────────────────────────────────── */
 
-:root {
-  color-scheme: dark;
+:root,
+.light {
+  color-scheme: light;
 
-  /* ── 10% — Accent (gold) ── */
-  --accent-rgb:          214 168 74;
-  --accent-color:        rgb(var(--accent-rgb));
-  --accent-strong:       #f0cd85;
-  --accent-muted:        rgb(var(--accent-rgb) / 0.16);
-  --accent-on:           #16130a;  /* readable text on a filled accent surface */
-  --accent-gradient:     linear-gradient(135deg, #f5da9d 0%, #d6a84a 48%, #a3761f 100%);
+  /* ── Accent ── */
+  --accent-rgb:          17 17 19;
+  --accent-color:        #111113;
+  --accent-strong:       #000000;
+  --accent-muted:        rgba(17, 17, 19, 0.06);
+  --accent-on:           #ffffff;
+  --accent-gradient:     linear-gradient(135deg, #18181b 0%, #111113 100%);
 
-  --blue-rgb:            93 188 252;
+  /* Warm editorial highlight used sparingly on verified status/badges */
+  --gold-rgb:            180 128 24;
+  --blue-rgb:            37 99 235;
   --blue-color:          rgb(var(--blue-rgb));
 
-  /* ── 60% — Primary surfaces ── */
-  --bg-primary-color:    #08080a;
-  --bg-secondary-color:  #0d0d11;
-  --card-bg:             #141418;
-  --surface-raised:      #1a1a20;
-  --surface-sunken:      #0a0a0d;
-  --input-bg:            #101014;
-  --bg-header-color:     #16161b;
-  --header-scrolled-bg:  rgba(13, 13, 17, 0.72);
+  /* ── Primary surfaces (Gallery white) ── */
+  --bg-primary-color:    #fafafb;
+  --bg-secondary-color:  #fafafb;
+  --card-bg:             #ffffff;
+  --surface-raised:      #ffffff;
+  --surface-sunken:      #f3f3f6;
+  --input-bg:            #ffffff;
+  --bg-header-color:     rgba(250, 250, 251, 0.85);
+  --header-scrolled-bg:  rgba(250, 250, 251, 0.86);
 
-  /* Glass — translucent chrome layered over content */
-  --glass-bg:            rgba(255, 255, 255, 0.035);
-  --glass-bg-strong:     rgba(255, 255, 255, 0.06);
-  --glass-border:        rgba(255, 255, 255, 0.09);
-  --glass-highlight:     rgba(255, 255, 255, 0.14);
+  /* Obsidian dark surfaces (Project showcase frames & dark footer) */
+  --obsidian-bg:         #0a0a0c;
+  --obsidian-card:       #121216;
+  --obsidian-border:     rgba(255, 255, 255, 0.1);
+  --obsidian-ink:        #fafafa;
+  --obsidian-muted:      #a1a1aa;
 
-  /* ── 30% — Secondary / neutral ── */
-  --border-color:        rgba(255, 255, 255, 0.08);
-  --border-strong:       rgba(255, 255, 255, 0.14);
-  --subtitle-color:      rgb(160, 160, 172);
-  --muted-color:         rgb(115, 115, 128);
-  --icons-hover-color:   #e4e4e8;
+  /* Glass */
+  --glass-bg:            rgba(17, 17, 19, 0.03);
+  --glass-bg-strong:     rgba(17, 17, 19, 0.06);
+  --glass-border:        rgba(17, 17, 19, 0.08);
+  --glass-highlight:     rgba(255, 255, 255, 0.9);
+
+  /* ── Neutral ink & borders ── */
+  --border-color:        rgba(17, 17, 19, 0.08);
+  --border-strong:       rgba(17, 17, 19, 0.14);
+  --title-color:         #111113;
+  --subtitle-color:      #6b6b76;
+  --muted-color:         #8e8e98;
+  --icons-hover-color:   #111113;
 
   /* ── Typography ── */
-  --title-color:         rgb(245, 245, 247);
-  --font-family:         "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display:        "Plus Jakarta Sans", "Inter", "Roboto", system-ui, -apple-system, sans-serif;
+  --font-family:         "Inter", "Plus Jakarta Sans", "Roboto", system-ui, -apple-system, sans-serif;
   --font-mono:           ui-monospace, "SFMono-Regular", "Cascadia Code", Menlo, monospace;
-  --letter-spacing:      0.2px;
+  --letter-spacing:      -0.01em;
 
   --fs-xs:      0.75rem;
   --fs-sm:      0.8125rem;
@@ -82,9 +78,9 @@
   --fs-md:      1rem;
   --fs-lg:      1.125rem;
   --fs-xl:      clamp(1.15rem, 1.6vw, 1.35rem);
-  --fs-2xl:     clamp(1.45rem, 2.4vw, 1.8rem);
-  --fs-3xl:     clamp(1.9rem, 4vw, 2.6rem);
-  --fs-display: clamp(2.5rem, 6.5vw, 4.25rem);
+  --fs-2xl:     clamp(1.5rem, 2.5vw, 2rem);
+  --fs-3xl:     clamp(2rem, 4vw, 2.9rem);
+  --fs-display: clamp(2.6rem, 6vw, 4.25rem);
 
   /* ── Spacing scale ── */
   --space-1:  0.25rem;
@@ -96,93 +92,84 @@
   --space-7:  3rem;
   --space-8:  4rem;
 
-  /* Vertical rhythm between page sections */
-  --section-gap: clamp(3.5rem, 8vw, 6rem);
+  --section-gap: clamp(4.5rem, 9vw, 7.5rem);
 
   /* ── Layout ── */
-  --lg-container-padding: 4.8rem;
-  --md-container-padding: 1rem;
-  --container-max-width:  1200px;
-  --content-max-width:    1100px;
+  --page-gutter:         clamp(1.25rem, 4vw, 3.5rem);
+  --lg-container-padding: clamp(1.25rem, 4vw, 3.5rem);
+  --md-container-padding: 1.125rem;
+  --container-max-width: 1240px;
+  --content-max-width:   1200px;
 
   /* ── Radius ── */
-  --radius-xs:   4px;
-  --radius-sm:   6px;
-  --radius-md:   10px;
-  --radius-lg:   14px;
-  --radius-xl:   18px;
-  --radius-2xl:  24px;
+  --radius-xs:   6px;
+  --radius-sm:   8px;
+  --radius-md:   12px;
+  --radius-lg:   16px;
+  --radius-xl:   22px;
+  --radius-2xl:  28px;
   --radius-full: 9999px;
 
   /* ── Elevation ── */
-  --shadow-xs:        0 1px 2px rgba(0, 0, 0, 0.3);
-  --shadow-sm:        0 2px 8px rgba(0, 0, 0, 0.28);
-  --shadow-md:        0 8px 24px rgba(0, 0, 0, 0.34);
-  --shadow-lg:        0 18px 48px rgba(0, 0, 0, 0.45);
-  --shadow-glow:      0 12px 40px rgb(var(--accent-rgb) / 0.28);
-  --shadow-glow-soft: 0 8px 26px rgb(var(--accent-rgb) / 0.16);
-  --shadow-card:      0 4px 20px rgba(0, 0, 0, 0.3);
-  --shadow-container: 0 24px 80px rgba(0, 0, 0, 0.45);
-
-  /* Inner top highlight that reads as a light source on raised surfaces */
-  --ring-inset: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --shadow-xs:        0 1px 2px rgba(17, 17, 19, 0.04);
+  --shadow-sm:        0 2px 10px rgba(17, 17, 19, 0.05);
+  --shadow-md:        0 10px 28px rgba(17, 17, 19, 0.07);
+  --shadow-lg:        0 22px 54px rgba(17, 17, 19, 0.11);
+  --shadow-glow:      0 12px 32px rgba(17, 17, 19, 0.14);
+  --shadow-glow-soft: 0 8px 22px rgba(17, 17, 19, 0.08);
+  --shadow-card:      0 6px 24px rgba(17, 17, 19, 0.06);
+  --shadow-container: none;
+  --ring-inset:       inset 0 1px 0 rgba(255, 255, 255, 0.9);
 
   /* ── Motion ── */
-  --transition-fast:   0.15s ease;
-  --transition-normal: 0.3s ease;
+  --transition-fast:   0.16s ease;
+  --transition-normal: 0.28s cubic-bezier(0.16, 1, 0.3, 1);
   --ease-out-expo:     cubic-bezier(0.16, 1, 0.3, 1);
   --ease-spring:       cubic-bezier(0.34, 1.56, 0.64, 1);
 
   /* ── Semantic status ── */
-  --color-error:   rgb(239, 68, 68);
-  --color-success: rgb(52, 199, 123);
+  --color-error:   #dc2626;
+  --color-success: #16a34a;
 }
 
-/* ── Light theme overrides ─────────────────────────────────────────────────── */
-.light {
-  color-scheme: light;
+/* ── Optional Dark theme overrides ───────────────────────────────────────── */
+.dark {
+  color-scheme: dark;
 
-  /* 10% */
-  --accent-rgb:      166 118 15;
-  --accent-strong:   #7d570a;
-  --accent-on:       #ffffff;
-  --accent-gradient: linear-gradient(135deg, #c99a2c 0%, #a6760f 50%, #7d570a 100%);
+  --accent-rgb:          250 250 250;
+  --accent-color:        #fafafa;
+  --accent-strong:       #ffffff;
+  --accent-muted:        rgba(255, 255, 255, 0.08);
+  --accent-on:           #0a0a0c;
+  --accent-gradient:     linear-gradient(135deg, #ffffff 0%, #d4d4d8 100%);
 
-  --blue-rgb:        0 149 246;
+  --bg-primary-color:    #09090b;
+  --bg-secondary-color:  #09090b;
+  --card-bg:             #121216;
+  --surface-raised:      #18181c;
+  --surface-sunken:      #0e0e11;
+  --input-bg:            #121216;
+  --bg-header-color:     rgba(9, 9, 11, 0.85);
+  --header-scrolled-bg:  rgba(9, 9, 11, 0.86);
 
-  /* 60% */
-  --bg-primary-color:   #f2f2f5;
-  --bg-secondary-color: #ffffff;
-  --card-bg:            #fafafb;
-  --surface-raised:     #ffffff;
-  --surface-sunken:     #f4f4f6;
-  --input-bg:           #ffffff;
-  --bg-header-color:    #f7f7f9;
-  --header-scrolled-bg: rgba(255, 255, 255, 0.78);
+  --glass-bg:            rgba(255, 255, 255, 0.04);
+  --glass-bg-strong:     rgba(255, 255, 255, 0.07);
+  --glass-border:        rgba(255, 255, 255, 0.09);
+  --glass-highlight:     rgba(255, 255, 255, 0.14);
 
-  --glass-bg:        rgba(0, 0, 0, 0.025);
-  --glass-bg-strong: rgba(0, 0, 0, 0.045);
-  --glass-border:    rgba(0, 0, 0, 0.09);
-  --glass-highlight: rgba(255, 255, 255, 0.9);
+  --border-color:        rgba(255, 255, 255, 0.09);
+  --border-strong:       rgba(255, 255, 255, 0.16);
+  --title-color:         #fafafa;
+  --subtitle-color:      #a1a1aa;
+  --muted-color:         #71717a;
+  --icons-hover-color:   #ffffff;
 
-  /* 30% */
-  --border-color:      rgba(0, 0, 0, 0.09);
-  --border-strong:     rgba(0, 0, 0, 0.16);
-  --subtitle-color:    rgb(88, 88, 98);
-  --muted-color:       rgb(128, 128, 140);
-  --icons-hover-color: #2a2a2e;
-
-  /* Typography */
-  --title-color: rgb(24, 24, 27);
-
-  /* Elevation — softer, cooler shadows read better on light surfaces */
-  --shadow-xs:        0 1px 2px rgba(24, 24, 27, 0.06);
-  --shadow-sm:        0 2px 8px rgba(24, 24, 27, 0.07);
-  --shadow-md:        0 8px 24px rgba(24, 24, 27, 0.09);
-  --shadow-lg:        0 18px 48px rgba(24, 24, 27, 0.13);
-  --shadow-card:      0 4px 20px rgba(24, 24, 27, 0.08);
-  --shadow-container: 0 24px 80px rgba(24, 24, 27, 0.1);
-  --ring-inset:       inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --shadow-xs:        0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-sm:        0 2px 10px rgba(0, 0, 0, 0.35);
+  --shadow-md:        0 10px 28px rgba(0, 0, 0, 0.42);
+  --shadow-lg:        0 22px 54px rgba(0, 0, 0, 0.55);
+  --shadow-card:      0 6px 24px rgba(0, 0, 0, 0.36);
+  --ring-inset:       inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 /* ─────────────────────────────────────────────────────────────────────────────
@@ -199,10 +186,15 @@
 
 html {
   scroll-behavior: smooth;
-  /* Anchor jumps must clear the sticky header instead of hiding under it. */
-  scroll-padding-top: 6rem;
+  scroll-padding-top: 5.5rem;
   scrollbar-width: thin;
-  scrollbar-color: rgb(var(--accent-rgb) / 0.5) transparent;
+  scrollbar-color: rgba(113, 113, 122, 0.4) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 body {
@@ -210,42 +202,25 @@ body {
   font-family: var(--font-family);
   font-size: var(--fs-base);
   letter-spacing: var(--letter-spacing);
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   transition: background-color var(--transition-normal), color var(--transition-normal);
-
-  /* Ambient backdrop — two soft light sources bleeding in from the top corners.
-     Painted as background-image on <body> (with background-attachment: fixed)
-     rather than a fixed pseudo-element, because `overflow: clip` below would
-     otherwise interact badly with fixed-position children. */
   background-color: var(--bg-primary-color);
-  background-image:
-    radial-gradient(58rem 38rem at 8% -12%, rgb(var(--accent-rgb) / 0.11), transparent 62%),
-    radial-gradient(46rem 34rem at 96% 4%,  rgb(var(--blue-rgb) / 0.07),   transparent 60%);
-  background-repeat: no-repeat;
-  background-attachment: fixed;
-
-  /* Guard against any element causing horizontal scroll (notably in RTL,
-     where the page scrolls to the right by default and a centered container
-     visually shifts off-axis). `clip` is preferred over `hidden` because it
-     doesn't create a new scroll context and won't break sticky descendants. */
   overflow-x: clip;
 }
 
-/* Native scrollbar (WebKit/Blink) tuned to the theme */
-::-webkit-scrollbar        { width: 10px; height: 10px; }
+::-webkit-scrollbar        { width: 8px; height: 8px; }
 ::-webkit-scrollbar-track  { background: transparent; }
 ::-webkit-scrollbar-thumb  {
-  background: rgb(var(--accent-rgb) / 0.35);
-  border: 2px solid transparent;
-  background-clip: content-box;
+  background: rgba(113, 113, 122, 0.35);
   border-radius: var(--radius-full);
 }
-::-webkit-scrollbar-thumb:hover { background: rgb(var(--accent-rgb) / 0.6); background-clip: content-box; }
+::-webkit-scrollbar-thumb:hover { background: rgba(113, 113, 122, 0.55); }
 
 ::selection {
-  background: rgb(var(--accent-rgb) / 0.28);
-  color: var(--title-color);
+  background: var(--title-color);
+  color: var(--bg-primary-color);
 }
 
 /* ─────────────────────────────────────────────────────────────────────────────
@@ -253,8 +228,9 @@ body {
 ───────────────────────────────────────────────────────────────────────────── */
 
 h1, h2, h3, h4 {
-  line-height: 1.2;
-  letter-spacing: -0.015em;
+  font-family: var(--font-display);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 
@@ -264,15 +240,18 @@ a {
   text-decoration: none;
   color: inherit;
   cursor: pointer;
-  transition: color var(--transition-normal);
+  transition: color var(--transition-fast), opacity var(--transition-fast);
 }
 
 button {
-  all: unset;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
   cursor: pointer;
 }
 
-button:active { scale: 0.97; }
+button:active { scale: 0.98; }
 
 img { max-width: 100%; }
 
@@ -280,54 +259,36 @@ img { max-width: 100%; }
    LAYOUT UTILITIES
 ───────────────────────────────────────────────────────────────────────────── */
 
+/* Full-bleed editorial canvas: inner sections manage their own max-width
+   so the Hero background typography, Dotted Map, and Dark Footer can span cleanly. */
 .container {
   position: relative;
   display: flex;
   flex-direction: column;
-  background-color: var(--bg-secondary-color);
-  border: 1px solid var(--border-color);
-  border-top: 0;
-  max-width: min(var(--container-max-width), 92%);
+  width: 100%;
   min-height: 100vh;
-  margin: 0 auto;
-  padding: 0 var(--lg-container-padding);
-  border-radius: 0 0 var(--radius-xl) var(--radius-xl);
-  box-shadow: var(--shadow-container);
+  background-color: var(--bg-secondary-color);
 }
 
-.main-content { flex: 1; }
+.main-content {
+  flex: 1;
+}
 
-/* Section-to-section separator — a hairline that fades out at both ends so the
-   rule never collides with the container's own vertical border. */
+.editorial-wrap {
+  width: 100%;
+  max-width: var(--container-max-width);
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+
+/* Subtle section hairline separator */
 .divider {
-  position: relative;
+  width: min(var(--container-max-width), calc(100% - 2 * var(--page-gutter)));
   height: 1px;
   border: 0;
-  /* Half the section gap on each side, so two adjacent sections end up
-     exactly one --section-gap apart rather than two. */
-  margin-block: calc(var(--section-gap) / 2);
-  margin-inline: calc(-1 * var(--lg-container-padding));
-  background: linear-gradient(
-    to right,
-    transparent,
-    var(--border-strong) 18%,
-    var(--border-strong) 82%,
-    transparent
-  );
-}
-
-/* Small diamond centred on the rule — a quiet typographic ornament */
-.divider::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 5px;
-  height: 5px;
-  translate: -50% -50%;
-  rotate: 45deg;
-  background: rgb(var(--accent-rgb) / 0.6);
-  border-radius: 1px;
+  margin-inline: auto;
+  margin-block: 0;
+  background: var(--border-color);
 }
 
 .flex {
@@ -335,21 +296,14 @@ img { max-width: 100%; }
   align-items: center;
 }
 
-/* Shared eyebrow pill used above section headings */
 .eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
-  padding: 0.3rem 0.8rem;
-  border-radius: var(--radius-full);
-  border: 1px solid rgb(var(--accent-rgb) / 0.28);
-  background: rgb(var(--accent-rgb) / 0.09);
-  color: var(--accent-color);
-  font-size: var(--fs-xs);
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  white-space: nowrap;
+  gap: 0.45rem;
+  color: var(--subtitle-color);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  letter-spacing: 0.01em;
 }
 
 /* ─────────────────────────────────────────────────────────────────────────────
@@ -360,9 +314,9 @@ img { max-width: 100%; }
 .skeleton-text {
   background: linear-gradient(
     90deg,
+    var(--surface-sunken),
     var(--card-bg),
-    var(--surface-raised),
-    var(--card-bg)
+    var(--surface-sunken)
   );
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
@@ -385,7 +339,7 @@ img { max-width: 100%; }
 *:focus-visible,
 button:focus-visible,
 a:focus-visible {
-  outline: 2px solid var(--accent-color);
+  outline: 2px solid var(--title-color);
   outline-offset: 3px;
   border-radius: var(--radius-xs);
 }
@@ -400,24 +354,4 @@ a:focus-visible {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
-}
-
-/* ─────────────────────────────────────────────────────────────────────────────
-   RESPONSIVE
-───────────────────────────────────────────────────────────────────────────── */
-
-@media (max-width: 768px) {
-  .container {
-    /* Use full viewport width on mobile — 92% leaves cosmetic side gutters
-       that waste real estate and exaggerate any horizontal-overflow shift. */
-    max-width: 100%;
-    padding: 0 var(--md-container-padding);
-    border-radius: 0;
-    border-inline: 0;
-  }
-
-  .divider {
-    margin-block: clamp(2.5rem, 9vw, 3.5rem);
-    margin-inline: calc(-1 * var(--md-container-padding));
-  }
 }

@@ -1,9 +1,8 @@
+import MainLayout from "@app/layouts/MainLayout";
+import { SplashScreen } from "@components/common";
+import ErrorBoundary from "@pages/errorBoundary/ErrorBoundary";
 import { lazy } from "react";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
-
-import MainLayout from "@app/layouts/MainLayout";
-import ErrorBoundary from "@pages/errorBoundary/ErrorBoundary";
-import { SplashScreen } from "@components/common";
 import { ROUTES } from "./paths.js";
 
 const Home = lazy(() => import("@pages/home/Home.jsx"));

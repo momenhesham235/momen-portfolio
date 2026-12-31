@@ -1,9 +1,8 @@
-import { useMemo } from "react";
-import { useTranslation } from "react-i18next";
+import { optionsSelect } from "@constants/myProject";
 // eslint-disable-next-line no-unused-vars
 import { motion } from "motion/react";
-
-import { optionsSelect } from "@constants/myProject";
+import { useMemo } from "react";
+import { useTranslation } from "react-i18next";
 
 /**
  * Segmented filter rail.

@@ -1,16 +1,15 @@
-import { Suspense, lazy } from "react";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@app/config/constants";
 import { SEO } from "@components/common";
-import { useScrollToTop } from "@hooks/use-scroll-to-top";
 import { HeroSkeleton, ProjectsSkeleton, SkillsSkeleton } from "@components/feedback";
-import { SITE_NAME, SITE_DESCRIPTION, SITE_URL } from "@app/config/constants";
+import { useScrollToTop } from "@hooks/use-scroll-to-top";
+import { lazy, Suspense } from "react";
 
-const Hero        = lazy(() => import("@components/momenPortfolio/Hero/Hero.jsx"));
-const Bio         = lazy(() => import("@components/momenPortfolio/Bio/Bio.jsx"));
-const Experience  = lazy(() => import("@components/momenPortfolio/Experience/Experience.jsx"));
-const Projects    = lazy(() => import("@components/momenPortfolio/Projects/Projects.jsx"));
-const Skills      = lazy(() => import("@components/momenPortfolio/Skills/Skills.jsx"));
-const Credentials = lazy(() => import("@components/momenPortfolio/Credentials/Credentials.jsx"));
-const Contact     = lazy(() => import("@components/momenPortfolio/Contact/Contact.jsx"));
+const Hero       = lazy(() => import("@components/momenPortfolio/Hero/Hero.jsx"));
+const Projects   = lazy(() => import("@components/momenPortfolio/Projects/Projects.jsx"));
+const Experience = lazy(() => import("@components/momenPortfolio/Experience/Experience.jsx"));
+const Skills     = lazy(() => import("@components/momenPortfolio/Skills/Skills.jsx"));
+const Milestones = lazy(() => import("@components/momenPortfolio/Milestones/Milestones.jsx"));
+const Contact    = lazy(() => import("@components/momenPortfolio/Contact/Contact.jsx"));
 
 const Home = () => {
   useScrollToTop();
@@ -25,19 +24,15 @@ const Home = () => {
 
       <div className="divider" />
 
-      <Suspense fallback={null}>
-        <Bio />
-      </Suspense>
-
-      <div className="divider" />
-
       <Suspense fallback={<ProjectsSkeleton />}>
         <Projects />
       </Suspense>
 
       <div className="divider" />
 
-      <Experience />
+      <Suspense fallback={null}>
+        <Experience />
+      </Suspense>
 
       <div className="divider" />
 
@@ -48,12 +43,14 @@ const Home = () => {
       <div className="divider" />
 
       <Suspense fallback={null}>
-        <Credentials />
+        <Milestones />
       </Suspense>
 
       <div className="divider" />
 
-      <Contact />
+      <Suspense fallback={null}>
+        <Contact />
+      </Suspense>
     </>
   );
 };

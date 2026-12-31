@@ -1,12 +1,11 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 
 const SECTION_IDS = [
   "home",
-  "bio",
   "projects",
   "experience",
   "skills",
-  "credentials",
+  "milestones",
   "contact",
 ];
 

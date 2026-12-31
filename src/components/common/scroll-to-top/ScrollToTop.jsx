@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
 // eslint-disable-next-line no-unused-vars
-import { motion, AnimatePresence, useScroll, useSpring } from "motion/react";
+import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { HiArrowUp } from "react-icons/hi2";
 

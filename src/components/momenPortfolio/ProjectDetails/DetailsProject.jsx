@@ -1,13 +1,13 @@
 // eslint-disable-next-line no-unused-vars
-import { motion } from "motion/react";
-import { useParams, Link } from "react-router-dom";
-import { useTranslation } from "react-i18next";
-import { FaGithub } from "react-icons/fa";
-import { IoIosLink, IoIosArrowRoundBack } from "react-icons/io";
 
-import { Badge, Button, Card } from "@design-system";
 import { fadeInUp, staggerContainer } from "@app/config/animation-variants";
 import { projectsData } from "@constants/myProject";
+import { Badge, Button, Card } from "@design-system";
+import { motion } from "motion/react";
+import { useTranslation } from "react-i18next";
+import { FaGithub } from "react-icons/fa";
+import { IoIosArrowRoundBack, IoIosLink } from "react-icons/io";
+import { Link, useParams } from "react-router-dom";
 
 import "./detailsProject.css";
 
@@ -127,12 +127,34 @@ const DetailsProject = () => {
         <p className="project-details__prose">{project.description}</p>
       </motion.section>
 
+      {project.caseStudy && (
+        <motion.section className="project-details__block" variants={fadeInUp}>
+          <ul className="project-details__features">
+            {["problem", "approach", "implementation", "outcome"].map((key, i) => (
+              <Card key={key} as="li" className="project-details__feature">
+                <span className="project-details__feature-index" aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <div>
+                  <strong style={{ display: "block", marginBottom: "0.25rem", fontSize: "0.82rem", textTransform: "uppercase", letterSpacing: "0.06em" }}>
+                    {t(`projects.labels.${key}`)}
+                  </strong>
+                  <span className="project-details__feature-text">
+                    {project.caseStudy[key]}
+                  </span>
+                </div>
+              </Card>
+            ))}
+          </ul>
+        </motion.section>
+      )}
+
       {project.features?.length > 0 && (
         <motion.section className="project-details__block" variants={fadeInUp}>
           <h2 className="project-details__heading">
             {t("projectDetails.features")}
           </h2>
-          <ul className="project-details__features" role="list">
+          <ul className="project-details__features">
             {project.features.map((feature, i) => (
               <Card key={feature} as="li" className="project-details__feature">
                 <span className="project-details__feature-index" aria-hidden="true">
@@ -150,7 +172,7 @@ const DetailsProject = () => {
           <h2 className="project-details__heading">
             {t("projectDetails.performance")}
           </h2>
-          <ul className="project-details__performance" role="list">
+          <ul className="project-details__performance">
             {project.performance.map((item) => (
               <li key={item} className="project-details__performance-item">
                 {item}

@@ -1,183 +1,279 @@
-/* ────────────────────────────────────────────────────────────────────────────
-   Skills — one panel per group, each holding a responsive card grid.
-   Panels carry a pointer-tracked spotlight; cards are translucent so the
-   glow reads through them instead of stopping at their edges.
-   ──────────────────────────────────────────────────────────────────────────── */
+/* ─────────────────────────────────────────────────────────────────────────────
+   INTERACTIVE TOOLKIT — FLANKING ICON CLUSTERS + CENTER 32-TICK RADIAL DIAL
+───────────────────────────────────────────────────────────────────────────── */
 
-.skills {
-  max-width: var(--content-max-width);
+.toolkit-section {
+  padding-block: var(--section-gap);
+}
+
+.toolkit-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(2rem, 4vw, 3rem);
+}
+
+.toolkit-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.65rem;
+  max-width: 620px;
+}
+
+.toolkit-heading {
+  font-size: clamp(1.9rem, 3.6vw, 2.85rem);
+  font-weight: 700;
+  color: var(--title-color);
+}
+
+.toolkit-subtitle {
+  font-size: 0.96rem;
+  color: var(--subtitle-color);
+  line-height: 1.6;
+}
+
+/* ── Desktop 3-Zone Radial Stage ── */
+.toolkit-stage {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.toolkit-cluster {
+  display: grid;
+  grid-template-columns: repeat(5, 58px);
+  gap: 0.85rem;
+  justify-content: center;
+}
+
+.toolkit-cluster--left {
+  justify-content: end;
+}
+
+.toolkit-cluster--right {
+  justify-content: start;
+}
+
+.toolkit-tile {
+  width: 58px;
+  height: 58px;
+  border-radius: 15px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-xs);
+  display: grid;
+  place-items: center;
+  padding: 0.65rem;
+  transition:
+    transform var(--transition-fast),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.toolkit-tile:hover,
+.toolkit-tile--active {
+  transform: translateY(-3px) scale(1.05);
+  border-color: var(--title-color);
+  box-shadow: var(--shadow-md);
+}
+
+.toolkit-tile__img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  display: block;
+}
+
+/* ── Center 32-Tick Radial Dial ── */
+.toolkit-dial {
+  position: relative;
+  width: clamp(210px, 22vw, 250px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
   margin-inline: auto;
 }
 
-/* ─── Group panel ───────────────────────────────────────────────────────── */
-.skills-group {
-  position: relative;
-  overflow: hidden;
-  padding: 1.4rem 1.4rem 1.6rem;
-  margin-bottom: var(--space-5);
-  border-radius: var(--radius-2xl);
-  border: 1px solid var(--border-color);
-  background: var(--card-bg);
-  box-shadow: var(--shadow-xs), var(--ring-inset);
-
-  /* Seeded off-canvas so the spotlight isn't parked in the corner before the
-     pointer has ever entered the panel. */
-  --mx: -100px;
-  --my: -100px;
-}
-
-.skills-group:last-child { margin-bottom: 0; }
-
-.skills-group__spotlight {
+.toolkit-dial__svg {
   position: absolute;
   inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.35s ease;
-  background: radial-gradient(
-    260px circle at var(--mx) var(--my),
-    rgb(var(--accent-rgb) / 0.13),
-    transparent 72%
-  );
+  width: 100%;
+  height: 100%;
 }
 
-.skills-group:hover .skills-group__spotlight { opacity: 1; }
+.toolkit-dial__tick {
+  stroke: var(--border-strong);
+  stroke-width: 2;
+  stroke-linecap: round;
+  transition: stroke 0.25s ease, stroke-width 0.25s ease;
+}
 
-/* ─── Group header ──────────────────────────────────────────────────────── */
-.skills-group__header {
+.toolkit-dial__tick--lit {
+  stroke: var(--title-color);
+  stroke-width: 2.5;
+}
+
+.toolkit-dial__core {
   position: relative;
   z-index: 1;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 0.65rem;
-  margin-bottom: 1.15rem;
+  text-align: center;
+  gap: 0.2rem;
+  max-width: 150px;
 }
 
-.skills-group__icon {
-  display: grid;
-  place-items: center;
-  width: 2.1rem;
-  height: 2.1rem;
-  flex-shrink: 0;
-  border-radius: var(--radius-md);
-  border: 1px solid rgb(var(--accent-rgb) / 0.25);
-  background: rgb(var(--accent-rgb) / 0.1);
-  color: var(--accent-color);
-  font-size: 1.1rem;
-}
-
-.skills-group__title {
-  margin: 0;
-  font-size: var(--fs-xl);
-  font-weight: 700;
+.toolkit-dial__count {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 4vw, 3.35rem);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 0.95;
   color: var(--title-color);
-  letter-spacing: -0.01em;
-}
-
-.skills-group__count {
-  margin-inline-start: auto;
-  padding: 0.15rem 0.55rem;
-  border-radius: var(--radius-full);
-  background: var(--glass-bg-strong);
-  color: var(--muted-color);
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
   font-variant-numeric: tabular-nums;
 }
 
-/* ─── Grid ──────────────────────────────────────────────────────────────── */
-.skills-grid {
-  position: relative;
-  z-index: 1;
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
-  gap: 0.75rem;
+.toolkit-dial__caption {
+  font-size: 0.74rem;
+  color: var(--subtitle-color);
 }
 
-/* ─── Card ──────────────────────────────────────────────────────────────── */
-.skill-card {
-  list-style: none;
+.toolkit-dial__active-name {
+  margin-top: 0.25rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--radius-full);
+  background: var(--title-color);
+  color: var(--bg-primary-color);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+/* ── Mobile Grid (Hidden on Desktop) ── */
+.toolkit-mobile-grid {
+  display: none;
+}
+
+/* ── Active Tool Inspector Card ── */
+.toolkit-inspector {
+  width: 100%;
+  max-width: 560px;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 0.55rem;
-  padding: 1.1rem 0.7rem;
-  height: 100%;
-  text-align: center;
+}
 
+.toolkit-inspector__card {
+  width: 100%;
   border-radius: var(--radius-lg);
+  background: var(--card-bg);
   border: 1px solid var(--border-color);
-  /* Translucent on purpose — the panel spotlight passes through. */
-  background: var(--glass-bg);
-
-  transition:
-    border-color var(--transition-normal),
-    background-color var(--transition-normal),
-    transform var(--transition-normal);
+  box-shadow: var(--shadow-sm);
+  padding: 0.95rem 1.15rem;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
 }
 
-.skill-card:hover {
-  transform: translateY(-4px);
-  border-color: rgb(var(--accent-rgb) / 0.45);
-  background: var(--glass-bg-strong);
-}
-
-.skill-card__icon-wrap {
-  display: grid;
-  place-items: center;
-  width: 3.15rem;
-  height: 3.15rem;
+.toolkit-inspector__icon {
+  width: 44px;
+  height: 44px;
   border-radius: var(--radius-md);
   background: var(--surface-sunken);
   border: 1px solid var(--border-color);
-  transition: border-color var(--transition-normal), box-shadow var(--transition-normal);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
 }
 
-.skill-card:hover .skill-card__icon-wrap {
-  border-color: rgb(var(--accent-rgb) / 0.35);
-  box-shadow: 0 6px 18px rgb(var(--accent-rgb) / 0.18);
-}
-
-.skill-card__icon {
-  width: 1.85rem;
-  height: 1.85rem;
+.toolkit-inspector__icon img {
+  width: 26px;
+  height: 26px;
   object-fit: contain;
-  transition: scale var(--transition-normal);
 }
 
-.skill-card:hover .skill-card__icon { scale: 1.1; }
+.toolkit-inspector__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
 
-.skill-card__name {
-  font-size: var(--fs-sm);
+.toolkit-inspector__top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.toolkit-inspector__name {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--title-color);
+}
+
+.toolkit-inspector__tier {
+  padding: 0.14rem 0.55rem;
+  border-radius: var(--radius-full);
+  background: var(--surface-sunken);
+  border: 1px solid var(--border-color);
+  font-size: 0.68rem;
   font-weight: 600;
   color: var(--subtitle-color);
-  transition: color var(--transition-fast);
 }
 
-.skill-card:hover .skill-card__name { color: var(--accent-color); }
+.toolkit-inspector__note {
+  font-size: 0.83rem;
+  color: var(--subtitle-color);
+  line-height: 1.45;
+}
 
-/* ─── Responsive ────────────────────────────────────────────────────────── */
-@media (max-width: 600px) {
-  .skills-group { padding: 1.1rem 0.9rem 1.25rem; }
+.toolkit-inspector__hint {
+  font-size: 0.74rem;
+  color: var(--muted-color);
+  text-align: center;
+}
 
-  .skills-grid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0.55rem;
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .toolkit-cluster {
+    grid-template-columns: repeat(3, 52px);
+    gap: 0.65rem;
   }
 
-  .skill-card { padding: 0.85rem 0.4rem; gap: 0.45rem; }
-
-  .skill-card__icon-wrap { width: 2.6rem; height: 2.6rem; }
-
-  .skill-card__icon { width: 1.5rem; height: 1.5rem; }
-
-  .skill-card__name { font-size: 0.72rem; }
+  .toolkit-tile {
+    width: 52px;
+    height: 52px;
+  }
 }
 
-@media (max-width: 380px) {
-  .skills-grid { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 768px) {
+  .toolkit-stage {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .toolkit-cluster {
+    display: none;
+  }
+
+  .toolkit-mobile-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem;
+    max-width: 380px;
+  }
+
+  .toolkit-tile {
+    width: 50px;
+    height: 50px;
+    border-radius: 13px;
+  }
 }

@@ -179,7 +179,7 @@ momen-portfolio/
 ├── .gitignore
 ├── CHANGELOG.md              # Version history
 ├── DEVELOPER_GUIDE.md        # This file
-├── eslint.config.js          # ESLint configuration
+├── biome.json                # Biome lint and format configuration
 ├── index.html                # HTML template
 ├── jsconfig.json             # JavaScript configuration
 ├── package.json              # Dependencies

@@ -1,7 +1,6 @@
-import { useEffect, useRef } from "react";
-import { animate, useInView } from "motion/react";
-
 import { useMotionSafe } from "@hooks/use-motion-pref";
+import { animate, useInView } from "motion/react";
+import { useEffect, useRef } from "react";
 
 /**
  * Counts a numeric stat up from zero the first time it scrolls into view.

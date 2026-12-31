@@ -1,6 +1,7 @@
 // eslint-disable-next-line no-unused-vars
-import { motion } from "motion/react";
+
 import useLanguageTransitionStore from "@app/stores/language-transition-store";
+import { motion } from "motion/react";
 import LanguageTransitionVeil from "./LanguageTransitionVeil";
 
 /**

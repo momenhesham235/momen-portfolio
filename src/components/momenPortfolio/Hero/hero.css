@@ -1,634 +1,435 @@
-/* ============================================================
-   HERO SECTION
-   Table of contents
-   1. Section, ambient backdrop & container
-   2. Content column — status, greeting, heading
-   3. Rotating role line
-   4. Bio & headline stack chips
-   5. CTA buttons
-   6. Social links
-   7. Portrait column — glow, ring, avatar, orbit badges
-   8. Scroll cue
-   9. Responsive breakpoints
-   ============================================================ */
+/* ─────────────────────────────────────────────────────────────────────────────
+   EDITORIAL HERO SECTION
+   Oversized rolling display typography layered behind a high-contrast portrait
+   cutout, flanked by compact callouts, bottom statement + twin CTAs, and
+   right-aligned verified stats.
+───────────────────────────────────────────────────────────────────────────── */
 
-/* ── 1. Section & ambient backdrop ── */
 .hero {
   position: relative;
-  padding: clamp(2.5rem, 6vw, 4.5rem) 0 clamp(3rem, 6vw, 4rem);
-  overflow: hidden;
+  padding-top: clamp(1.25rem, 3vw, 2.5rem);
+  padding-bottom: clamp(3rem, 6vw, 5.25rem);
+  overflow: clip;
 }
 
-.hero__ambient {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-}
-
-/* Two out-of-focus light sources drifting behind the content */
-.hero__blob {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(70px);
-  opacity: 0.55;
-}
-
-.hero__blob--gold {
-  top: -18%;
-  inset-inline-start: -12%;
-  width: 34rem;
-  height: 34rem;
-  background: radial-gradient(
-    circle,
-    rgb(var(--accent-rgb) / 0.4) 0%,
-    transparent 68%
-  );
-  animation: heroDrift 16s ease-in-out infinite;
-}
-
-.hero__blob--blue {
-  bottom: -22%;
-  inset-inline-end: -10%;
-  width: 28rem;
-  height: 28rem;
-  background: radial-gradient(
-    circle,
-    rgb(var(--blue-rgb) / 0.22) 0%,
-    transparent 68%
-  );
-  animation: heroDrift 20s ease-in-out infinite reverse;
-}
-
-@keyframes heroDrift {
-  0%, 100% { transform: translate3d(0, 0, 0)      scale(1);    }
-  33%      { transform: translate3d(4%, 6%, 0)    scale(1.08); }
-  66%      { transform: translate3d(-3%, -4%, 0)  scale(0.95); }
-}
-
-/* Faint engineering grid, masked to a soft ellipse */
-.hero__grid {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(to right,  var(--border-color) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--border-color) 1px, transparent 1px);
-  background-size: 56px 56px;
-  -webkit-mask-image: radial-gradient(ellipse 80% 65% at 50% 40%, #000 10%, transparent 75%);
-  mask-image: radial-gradient(ellipse 80% 65% at 50% 40%, #000 10%, transparent 75%);
-  opacity: 0.55;
-}
-
-/* Pointer-tracked light, fed `--hx` / `--hy` by the section's pointermove.
-   Seeded off-canvas so it isn't parked in a corner before the pointer has
-   ever entered, and only fades in once the section is actually hovered. */
-.hero__spotlight {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.45s ease;
-  background: radial-gradient(
-    420px circle at var(--hx, -200px) var(--hy, -200px),
-    rgb(var(--accent-rgb) / 0.14),
-    transparent 70%
-  );
-}
-
-.hero:hover .hero__spotlight { opacity: 1; }
-
-@media (hover: none), (prefers-reduced-motion: reduce) {
-  .hero__spotlight { display: none; }
-}
-
-.hero-container {
-  position: relative;
-  z-index: 1;
-  max-width: var(--content-max-width);
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: clamp(2rem, 5vw, 4rem);
-}
-
-/* ── 2. Content column ── */
-.hero-content {
-  flex: 1 1 32rem;
+.hero__inner {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 1rem;
-  min-width: 0;
-  max-width: 36rem;
+  gap: clamp(1.5rem, 3.2vw, 2.5rem);
 }
 
-/* Availability pill */
-.hero-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.35rem 0.85rem;
-  border-radius: var(--radius-full);
-  border: 1px solid rgb(var(--accent-rgb) / 0.3);
-  background: rgb(var(--accent-rgb) / 0.08);
-  color: var(--accent-strong);
-  font-size: var(--fs-xs);
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  white-space: nowrap;
+/* ── Statement Typography ── */
+.hero__mobile-intro {
+  display: none;
+  text-align: center;
 }
 
-.hero-status__dot {
-  position: relative;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--color-success);
-  flex-shrink: 0;
-}
-
-/* Expanding halo — the "live" signal on the availability pill */
-.hero-status__dot::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: var(--color-success);
-  animation: heroPing 2s cubic-bezier(0, 0, 0.2, 1) infinite;
-}
-
-@keyframes heroPing {
-  0%        { transform: scale(1);   opacity: 0.75; }
-  75%, 100% { transform: scale(2.6); opacity: 0;    }
-}
-
-.hero-greeting {
-  font-size: var(--fs-md);
-  font-weight: 500;
-  color: var(--subtitle-color);
-  letter-spacing: 0.02em;
-}
-
-.hero-heading {
+.hero__statement-main {
+  max-width: 22ch;
   margin: 0;
-  font-size: var(--fs-display);
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 2.7vw, 2.2rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  color: var(--title-color);
+}
+
+.hero__statement-sub {
+  max-width: 54ch;
+  margin: 0.65rem 0 0;
+  font-size: clamp(0.92rem, 1.25vw, 1.05rem);
+  font-weight: 400;
+  line-height: 1.65;
+  color: var(--subtitle-color);
+}
+
+/* ── Center Stage: Display Word + Layered Portrait ── */
+.hero-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  min-height: clamp(280px, 38vw, 440px);
+  padding-top: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.hero-stage__backdrop {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  user-select: none;
+}
+
+.hero-stage__word {
+  font-family: var(--font-display);
+  font-size: clamp(3.6rem, 13.8vw, 11.4rem);
   font-weight: 800;
-  line-height: 1.05;
-  letter-spacing: -0.035em;
-}
-
-.hero-heading__intro {
-  color: var(--subtitle-color);
-  font-weight: 600;
-}
-
-.hero-heading__name {
-  background: var(--accent-gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  /* Painted behind the clipped text so the glow isn't clipped away with it. */
-  filter: drop-shadow(0 4px 26px rgb(var(--accent-rgb) / 0.28));
-}
-
-/* ── 3. Rotating role ── */
-.hero-roles {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 2rem;
-  max-width: 100%;
-  min-width: 0;
-  font-size: clamp(1.05rem, 2.2vw, 1.3rem);
-  font-weight: 500;
+  letter-spacing: -0.05em;
+  line-height: 0.86;
   color: var(--title-color);
+  text-align: center;
+  white-space: nowrap;
 }
 
-.hero-roles__prefix {
-  font-family: var(--font-mono);
-  font-size: 0.85em;
-  color: var(--accent-color);
-  opacity: 0.8;
-  flex-shrink: 0;
+.hero-stage__word-row {
+  display: inline-flex;
 }
 
-/* Clipping window: the outgoing role slides up and out, the incoming one
-   rises in from below, and neither is visible outside this box. */
-.hero-roles__viewport {
+.hero-stage__letter-mask {
+  display: inline-flex;
+  overflow: hidden;
+  padding-block: 0.04em;
+}
+
+.hero-stage__letter {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* ── Central Portrait Cutout ── */
+.hero-portrait {
+  grid-column: 2;
   position: relative;
-  display: inline-flex;
-  align-items: center;
-  height: 1.7em;
-  overflow: hidden;
-  min-width: 0;
-}
-
-.hero-roles__item {
-  display: block;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-/* ── 4. Bio & stack chips ── */
-.hero-bio {
-  margin: 0;
-  max-width: 34rem;
-  color: var(--subtitle-color);
-  font-size: var(--fs-md);
-  line-height: 1.75;
-  text-wrap: pretty;
-}
-
-.hero-stack {
+  z-index: 2;
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.hero-stack__chip {
-  padding: 0.28rem 0.7rem;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-color);
-  background: var(--glass-bg);
-  color: var(--subtitle-color);
-  font-family: var(--font-mono);
-  font-size: var(--fs-xs);
-  letter-spacing: 0.02em;
-  white-space: nowrap;
-  transition: color var(--transition-fast), border-color var(--transition-fast);
-}
-
-.hero-stack__chip:hover {
-  color: var(--accent-color);
-  border-color: rgb(var(--accent-rgb) / 0.4);
-}
-
-/* ── 5. CTA buttons ── */
-.hero-cta {
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
-  flex-wrap: wrap;
-  margin-top: 0.4rem;
-}
-
-.hero-cta__primary,
-.hero-cta__secondary,
-.hero-cta__ghost {
-  display: inline-flex;
-  align-items: center;
   justify-content: center;
-  gap: 0.45rem;
-  padding: 0.72rem 1.4rem;
-  border-radius: var(--radius-md);
-  font-size: 0.9rem;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  text-decoration: none;
-  white-space: nowrap;
+  margin-top: clamp(1.4rem, 4vw, 3.4rem);
 }
 
-/* Primary — filled gradient with a sweeping specular highlight */
-.hero-cta__primary {
+.hero-portrait__frame {
   position: relative;
-  z-index: 1;
+  width: clamp(210px, 24vw, 320px);
+  aspect-ratio: 4 / 4.6;
+  border-radius: 160px 160px 28px 28px;
   overflow: hidden;
-  background: var(--accent-gradient);
-  color: var(--accent-on);
-  border: 1px solid transparent;
-  box-shadow: 0 6px 22px rgb(var(--accent-rgb) / 0.3);
-  /* Lift uses the standalone `translate` property, not `transform`: Motion
-     writes `transform` inline for the magnetic pull, and the two compose only
-     because CSS applies translate/rotate/scale before transform. Moving this
-     back into `transform` would make the pull and the lift cancel out. */
-  transition: box-shadow 0.28s ease, translate 0.22s ease;
-}
-
-.hero-cta__primary::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    110deg,
-    transparent 35%,
-    rgba(255, 255, 255, 0.45) 50%,
-    transparent 65%
+  background: radial-gradient(
+    circle at 50% 35%,
+    var(--surface-sunken) 0%,
+    transparent 74%
   );
-  transform: translateX(-120%);
-  transition: transform 0.7s var(--ease-out-expo);
-  z-index: -1;
+  -webkit-mask-image: linear-gradient(to bottom, #000 74%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 74%, transparent 100%);
 }
 
-.hero-cta__primary:hover {
-  box-shadow: 0 10px 32px rgb(var(--accent-rgb) / 0.45);
-  translate: 0 -2px;
+.hero-portrait__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  filter: grayscale(100%) contrast(1.12) brightness(1.02);
 }
 
-.hero-cta__primary:hover::after { transform: translateX(120%); }
-
-.hero-cta__primary:active { translate: 0 0; }
-
-.hero-cta__arrow {
-  font-size: 1rem;
-  transition: transform 0.25s ease;
-}
-
-.hero-cta__primary:hover .hero-cta__arrow { transform: translateX(3px); }
-
-[dir="rtl"] .hero-cta__arrow { transform: scaleX(-1); }
-[dir="rtl"] .hero-cta__primary:hover .hero-cta__arrow {
-  transform: scaleX(-1) translateX(3px);
-}
-
-/* Secondary — outlined */
-.hero-cta__secondary {
-  color: var(--title-color);
-  border: 1px solid var(--border-strong);
-  background: var(--glass-bg);
-  transition: border-color 0.25s ease, color 0.25s ease,
-    background-color 0.25s ease, translate 0.22s ease;
-}
-
-.hero-cta__secondary:hover {
-  border-color: rgb(var(--accent-rgb) / 0.55);
-  color: var(--accent-color);
-  background: rgb(var(--accent-rgb) / 0.07);
-  translate: 0 -2px;
-}
-
-/* Ghost — tertiary weight for the résumé download */
-.hero-cta__ghost {
-  padding-inline: 0.9rem;
-  color: var(--subtitle-color);
-  border: 1px solid transparent;
-  background: transparent;
-  transition: color 0.25s ease, background-color 0.25s ease;
-}
-
-.hero-cta__ghost:hover {
-  color: var(--accent-color);
-  background: rgb(var(--accent-rgb) / 0.07);
-}
-
-/* ── 6. Social links ── */
-.hero-socials {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  flex-wrap: wrap;
-  margin-top: 0.3rem;
-}
-
-.hero-social-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.3rem;
-  height: 2.3rem;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border-color);
-  background: var(--glass-bg);
-  color: var(--subtitle-color);
-  font-size: 1rem;
-  text-decoration: none;
-  transition:
-    color 0.22s ease,
-    border-color 0.22s ease,
-    background-color 0.22s ease,
-    translate 0.22s ease;
-}
-
-.hero-social-link:hover {
-  color: var(--accent-color);
-  border-color: rgb(var(--accent-rgb) / 0.5);
-  background-color: rgb(var(--accent-rgb) / 0.09);
-  translate: 0 -3px;
-}
-
-/* ── 7. Portrait column ── */
-.hero-avatar-col {
-  flex: 0 0 auto;
+/* ── Flanking Micro-Callouts ── */
+.hero-callout {
   position: relative;
+  z-index: 3;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  gap: 0.15rem;
+  max-width: 190px;
 }
 
-.hero-avatar-glow {
+.hero-callout--start {
+  grid-column: 1;
+  justify-self: end;
+  align-items: flex-end;
+  text-align: end;
+  margin-inline-end: clamp(1rem, 3vw, 2.75rem);
+  margin-top: -1rem;
+}
+
+.hero-callout--end {
+  grid-column: 3;
+  justify-self: start;
+  align-items: flex-start;
+  text-align: start;
+  margin-inline-start: clamp(1rem, 3vw, 2.75rem);
+  margin-top: 2.5rem;
+}
+
+.hero-callout__title {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--title-color);
+  letter-spacing: -0.01em;
+}
+
+.hero-callout__sub {
+  font-size: 0.72rem;
+  color: var(--subtitle-color);
+}
+
+.hero-callout__stem {
+  display: block;
+  width: 34px;
+  height: 1px;
+  margin-top: 0.35rem;
+  background: var(--border-strong);
+  position: relative;
+}
+
+.hero-callout--end .hero-callout__stem {
+  margin-top: 0;
+  margin-bottom: 0.35rem;
+}
+
+.hero-callout__stem::after {
+  content: "";
   position: absolute;
   top: 50%;
-  left: 50%;
-  translate: -50% -50%;
-  width: 118%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgb(var(--accent-rgb) / 0.3) 0%,
-    rgb(var(--accent-rgb) / 0.07) 48%,
-    transparent 70%
-  );
-  filter: blur(24px);
-  pointer-events: none;
-  z-index: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: var(--radius-full);
+  background: var(--title-color);
+  transform: translateY(-50%);
 }
 
-.hero-avatar-frame {
-  position: relative;
+.hero-callout--start .hero-callout__stem::after {
+  inset-inline-end: 0;
+}
+
+.hero-callout--end .hero-callout__stem::after {
+  inset-inline-start: 0;
+}
+
+/* ── Bottom Split: Statement + CTAs | Compact 3-Stat Column ── */
+.hero-bottom {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  animation: heroFloat 5.4s ease-in-out infinite;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-top: 0.5rem;
 }
 
-@keyframes heroFloat {
-  0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(-12px); }
-}
-
-/* Rotating conic rim around the portrait */
-.hero-avatar-ring {
-  position: absolute;
-  inset: -14px;
-  border-radius: 50%;
-  background: conic-gradient(
-    from 0deg,
-    transparent 0deg,
-    rgb(var(--accent-rgb) / 0.08) 90deg,
-    var(--accent-color) 250deg,
-    var(--accent-strong) 300deg,
-    transparent 360deg
-  );
-  /* Hollow out the centre so only a hairline rim remains. */
-  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 2px));
-  mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 2px));
-  animation: heroSpin 9s linear infinite;
-  pointer-events: none;
-}
-
-@keyframes heroSpin {
-  to { rotate: 360deg; }
-}
-
-.hero-avatar {
-  position: relative;
-  z-index: 1;
-  width: clamp(200px, 30vw, 300px);
-  aspect-ratio: 1 / 1;
-  border-radius: 50%;
-  object-fit: cover;
-  object-position: top center;
-
-  border: 3px solid rgb(var(--accent-rgb) / 0.55);
-  background: var(--surface-raised);
-
-  box-shadow:
-    0 0 0 10px rgb(var(--accent-rgb) / 0.07),
-    0 20px 50px rgba(0, 0, 0, 0.45);
-}
-
-/* Orbit badges — the slot positions, the chip decorates. */
-.hero-orbit-slot {
-  position: absolute;
-  z-index: 2;
-  display: block;
-}
-
-.hero-orbit-slot--top-start    { top: 4%;    inset-inline-start: -8%;  }
-.hero-orbit-slot--top-end      { top: 14%;   inset-inline-end: -12%;   }
-.hero-orbit-slot--bottom-start { bottom: 14%; inset-inline-start: -12%; }
-.hero-orbit-slot--bottom-end   { bottom: 2%;  inset-inline-end: -6%;    }
-
-.hero-orbit {
-  display: grid;
-  place-items: center;
-  width: 3rem;
-  height: 3rem;
-  border-radius: var(--radius-lg);
-
-  background: var(--surface-raised);
-  border: 1px solid var(--border-color);
-  box-shadow: var(--shadow-md), var(--ring-inset);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-
-  /* Hover uses the standalone `scale` property rather than `transform`,
-     because the idle bob below already owns `transform` — a running
-     animation would otherwise win and swallow the hover entirely. */
-  transition: scale 0.3s var(--ease-spring), border-color 0.3s ease;
-}
-
-.hero-orbit img {
-  width: 1.6rem;
-  height: 1.6rem;
-  object-fit: contain;
-}
-
-.hero-orbit:hover {
-  scale: 1.12;
-  border-color: rgb(var(--accent-rgb) / 0.5);
-}
-
-/* Small independent bob, staggered so the four badges never pulse in
-   lockstep. Amplitude is deliberately low — this compounds with the
-   frame's own float, and two large motions read as jitter. */
-@keyframes heroBob {
-  0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(-5px); }
-}
-
-.hero-orbit--top-start    { animation: heroBob 6.2s ease-in-out infinite; }
-.hero-orbit--top-end      { animation: heroBob 7.1s ease-in-out infinite 0.4s; }
-.hero-orbit--bottom-start { animation: heroBob 6.6s ease-in-out infinite 0.8s; }
-.hero-orbit--bottom-end   { animation: heroBob 7.6s ease-in-out infinite 0.2s; }
-
-/* ── 8. Scroll cue ── */
-.hero-scroll {
-  position: relative;
-  z-index: 1;
+.hero-bottom__left {
   display: flex;
   flex-direction: column;
+  gap: 1.35rem;
+  max-width: 540px;
+}
+
+.hero__actions {
+  display: flex;
   align-items: center;
-  gap: 0.3rem;
-  width: fit-content;
-  margin: clamp(2rem, 5vw, 3.5rem) auto 0;
-  color: var(--muted-color);
-  text-decoration: none;
-  transition: color 0.25s ease;
+  flex-wrap: wrap;
+  gap: 0.75rem;
 }
 
-.hero-scroll:hover { color: var(--accent-color); }
-
-.hero-scroll__label {
-  font-size: 0.68rem;
+.hero__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.65rem 1.35rem;
+  border-radius: var(--radius-full);
+  font-size: 0.875rem;
   font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  transition:
+    transform var(--transition-fast),
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    opacity var(--transition-fast);
 }
 
-.hero-scroll__icon {
-  font-size: 1.15rem;
-  animation: heroNudge 1.9s ease-in-out infinite;
+.hero__btn--primary {
+  background: var(--title-color);
+  color: var(--bg-primary-color);
 }
 
-@keyframes heroNudge {
-  0%, 100% { transform: translateY(0);   opacity: 0.6; }
-  50%      { transform: translateY(5px); opacity: 1;   }
+.hero__btn--primary:hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
 }
 
-/* ── 9. Responsive ── */
-@media (max-width: 980px) {
-  .hero-container {
-    flex-direction: column;
-    text-align: center;
-    gap: 2.5rem;
+.hero__btn--outline {
+  background: var(--card-bg);
+  color: var(--title-color);
+  border: 1px solid var(--border-strong);
+}
+
+.hero__btn--outline:hover {
+  border-color: var(--title-color);
+  transform: translateY(-1px);
+}
+
+.hero__btn-icon {
+  font-size: 1rem;
+  transition: transform var(--transition-fast);
+}
+
+.hero__btn--primary:hover .hero__btn-icon {
+  transform: translateX(3px);
+}
+
+[dir="rtl"] .hero__btn--primary:hover .hero__btn-icon {
+  transform: translateX(-3px);
+}
+
+[dir="rtl"] .hero__btn--primary .hero__btn-icon {
+  transform: scaleX(-1);
+}
+
+/* ── Right-Aligned Vertical Stats ── */
+.hero-stats {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: end;
+  gap: 0.9rem;
+  margin: 0;
+}
+
+.hero-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.08rem;
+}
+
+.hero-stat__value {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--title-color);
+}
+
+.hero-stat__label {
+  font-size: 0.75rem;
+  color: var(--subtitle-color);
+}
+
+/* ── Responsive Mobile Recomposition ── */
+@media (max-width: 768px) {
+  .hero {
+    padding-top: 1.25rem;
+    padding-bottom: 2.75rem;
   }
 
-  /* Lead with the portrait on narrow screens — it is the faster identity cue
-     when the headline can no longer sit beside it. */
-  .hero-avatar-col { order: -1; }
+  .hero__desktop-intro {
+    display: none;
+  }
 
-  .hero-content {
-    align-items: center;
+  .hero__mobile-intro {
+    display: block;
+    padding-inline: 0.25rem;
+  }
+
+  .hero__mobile-intro .hero__statement-main,
+  .hero__mobile-intro .hero__statement-sub {
+    margin-inline: auto;
+  }
+
+  .hero-stage {
+    grid-template-columns: 1fr 1fr;
+    min-height: auto;
+    padding-top: 1.25rem;
+  }
+
+  .hero-stage__word {
+    font-size: clamp(3rem, 16vw, 4.75rem);
+  }
+
+  .hero-portrait {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    margin-top: 1.15rem;
+  }
+
+  .hero-portrait__frame {
+    width: min(230px, 64vw);
+  }
+
+  .hero-callout {
+    position: static;
+    max-width: none;
+    margin: 1rem 0 0;
+    align-items: flex-start;
+    text-align: start;
+  }
+
+  .hero-callout--start {
+    grid-column: 1;
+    grid-row: 2;
+    align-items: flex-start;
+    text-align: start;
+  }
+
+  .hero-callout--end {
+    grid-column: 2;
+    grid-row: 2;
+    align-items: flex-end;
+    text-align: end;
+  }
+
+  .hero-callout__stem {
+    width: 22px;
+  }
+
+  .hero-callout__title {
+    font-size: 0.72rem;
+  }
+
+  .hero-callout__sub {
+    font-size: 0.66rem;
+    line-height: 1.45;
+  }
+
+  .hero-bottom {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.5rem;
+  }
+
+  .hero-bottom__left {
     max-width: 100%;
   }
 
-  .hero-bio { text-align: center; }
-
-  .hero-cta,
-  .hero-socials,
-  .hero-stack { justify-content: center; }
-
-  .hero-roles { justify-content: center; }
-}
-
-@media (max-width: 600px) {
-  .hero { padding: 1.5rem 0 2.5rem; }
-
-  .hero-avatar { width: clamp(170px, 52vw, 220px); }
-
-  .hero-orbit {
-    width: 2.4rem;
-    height: 2.4rem;
-    border-radius: var(--radius-md);
+  .hero__actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.65rem;
   }
 
-  .hero-orbit img { width: 1.25rem; height: 1.25rem; }
+  .hero__btn {
+    width: 100%;
+    padding-inline: 0.85rem;
+    font-size: 0.82rem;
+  }
 
-  .hero__grid { background-size: 38px 38px; }
+  .hero-stats {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    text-align: start;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-color);
+  }
 
-  .hero-stack__chip { font-size: 0.68rem; padding: 0.25rem 0.55rem; }
+  .hero-stat__value {
+    font-size: 1.35rem;
+  }
+
+  .hero-stat__label {
+    font-size: 0.7rem;
+  }
 }
 
-@media (max-width: 400px) {
-  .hero-cta { width: 100%; flex-direction: column; }
+@media (max-width: 360px) {
+  .hero-callout__title {
+    font-size: 0.67rem;
+  }
 
-  .hero-cta__primary,
-  .hero-cta__secondary,
-  .hero-cta__ghost { width: 100%; }
+  .hero-callout__sub {
+    font-size: 0.61rem;
+  }
 }

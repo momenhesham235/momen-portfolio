@@ -1,18 +1,17 @@
-import { useLocation, useOutlet } from "react-router-dom";
-// eslint-disable-next-line no-unused-vars
-import { motion, AnimatePresence } from "motion/react";
-import { Toaster } from "react-hot-toast";
-
-import {
-  Header,
-  Footer,
-  SkipLink,
-  ScrollToTop,
-  Cursor,
-  Grain,
-  SkewScroll,
-} from "@components/common";
 import { TOAST_DURATION, TOAST_POSITION } from "@app/config/constants";
+import {
+  Cursor,
+  Footer,
+  Grain,
+  Header,
+  ScrollToTop,
+  SkewScroll,
+  SkipLink,
+} from "@components/common";
+// eslint-disable-next-line no-unused-vars
+import { AnimatePresence, motion } from "motion/react";
+import { Toaster } from "react-hot-toast";
+import { useLocation, useOutlet } from "react-router-dom";
 import LanguageTransitionLayer from "./LanguageTransitionLayer";
 
 /**

@@ -1,85 +1,102 @@
-import { useTranslation } from "react-i18next";
-import { FaEnvelope, FaMapMarkerAlt, FaWhatsapp } from "react-icons/fa";
-import { FaClock, FaLanguage } from "react-icons/fa6";
-import { Section } from "@design-system";
+import { AVATAR_URL, RESUME_URL, SOCIAL_LINKS } from "@app/config/constants";
 import { ContactForm } from "@components/forms";
-import { formatWhatsAppLink, formatEmailLink } from "@/utils/helpers";
-import { SOCIAL_LINKS } from "@app/config/constants";
+import { useMotionSafe } from "@hooks/use-motion-pref";
+// eslint-disable-next-line no-unused-vars
+import { AnimatePresence, motion } from "motion/react";
+import { useState } from "react";
+import { useTranslation } from "react-i18next";
+import { FaWhatsapp } from "react-icons/fa";
+import { FiDownload, FiMail } from "react-icons/fi";
+import { formatWhatsAppLink } from "@/utils/helpers";
 import "./contact.css";
 
 const Contact = () => {
   const { t } = useTranslation("portfolio");
-
-  const infoItems = [
-    {
-      Icon: FaWhatsapp,
-      label: "WhatsApp",
-      content: t("contact.phone"),
-      href: formatWhatsAppLink(SOCIAL_LINKS.whatsapp),
-      ariaLabel: "Contact via WhatsApp",
-    },
-    {
-      Icon: FaEnvelope,
-      label: "Email",
-      content: SOCIAL_LINKS.email,
-      href: formatEmailLink(SOCIAL_LINKS.email),
-      ariaLabel: `Send email to ${SOCIAL_LINKS.email}`,
-    },
-    {
-      Icon: FaMapMarkerAlt,
-      label: "Location",
-      content: t("contact.location"),
-    },
-    {
-      Icon: FaClock,
-      label: "Availability",
-      content: t("contact.availability"),
-    },
-    {
-      Icon: FaLanguage,
-      label: "Languages",
-      content: t("contact.languages"),
-    },
-  ];
+  const motionSafe = useMotionSafe();
+  const [formOpen, setFormOpen] = useState(false);
 
   return (
-    <Section
+    <section
       id="contact"
-      className="contact"
-      eyebrow={t("contact.eyebrow")}
-      heading={t("contact.heading")}
-      subtitle={t("contact.subtitle")}
+      className="cta-section"
+      aria-labelledby="contact-heading"
     >
+      <div className="editorial-wrap cta-inner">
+        <motion.div
+          className="cta-portrait"
+          initial={motionSafe ? { opacity: 0, scale: 0.9 } : false}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <img
+            src={AVATAR_URL}
+            alt=""
+            aria-hidden="true"
+            className="cta-portrait__img"
+            width="56"
+            height="56"
+            loading="lazy"
+          />
+        </motion.div>
 
-      <div className="contact-info-grid">
-        {infoItems.map((item) => (
-          <div className="contact-info-card" key={item.label}>
-            <div className="contact-info-card__icon">
-              <item.Icon aria-hidden="true" />
-            </div>
-            <span className="contact-info-card__label">{item.label}</span>
-            <div className="contact-info-card__content">
-              {item.href ? (
-                <a
-                  href={item.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={item.ariaLabel}
-                >
-                  {item.content}
-                </a>
-              ) : (
-                <span>{item.content}</span>
-              )}
-            </div>
-          </div>
-        ))}
-      </div>
+        <h2 id="contact-heading" className="cta-heading">
+          <span className="cta-heading__main">{t("contact.headingLine1")}</span>
+          <span className="cta-heading__sub">{t("contact.headingLine2")}</span>
+        </h2>
 
-      <div className="contact-form-wrapper">
-        <ContactForm />
+        <div className="cta-actions">
+          <button
+            type="button"
+            onClick={() => setFormOpen((prev) => !prev)}
+            className="cta-btn cta-btn--primary"
+            aria-expanded={formOpen}
+            aria-controls="contact-form-panel"
+          >
+            <FiMail aria-hidden="true" />
+            <span>{t("contact.ctaMessage")}</span>
+          </button>
+
+          <a
+            href={formatWhatsAppLink(SOCIAL_LINKS.whatsapp)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="cta-btn cta-btn--outline"
+          >
+            <FaWhatsapp aria-hidden="true" />
+            <span>{t("contact.ctaWhatsApp")}</span>
+          </a>
+
+          <a
+            href={RESUME_URL}
+            download
+            target="_blank"
+            rel="noopener noreferrer"
+            className="cta-btn cta-btn--ghost"
+          >
+            <FiDownload aria-hidden="true" />
+            <span>{t("contact.ctaResume")}</span>
+          </a>
+        </div>
+
+        <p className="cta-meta">{t("contact.metaLine")}</p>
+
+        <AnimatePresence initial={false}>
+          {formOpen && (
+            <motion.div
+              id="contact-form-panel"
+              className="cta-form-wrap"
+              initial={motionSafe ? { opacity: 0, height: 0, y: 12 } : false}
+              animate={{ opacity: 1, height: "auto", y: 0 }}
+              exit={motionSafe ? { opacity: 0, height: 0, y: 8 } : undefined}
+              transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <ContactForm />
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
-    </Section>
+    </section>
   );
 };
 

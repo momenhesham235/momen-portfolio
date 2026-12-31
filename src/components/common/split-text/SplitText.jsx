@@ -1,8 +1,7 @@
-import { Fragment, useMemo } from "react";
+import { useMotionSafe } from "@hooks/use-motion-pref";
 // eslint-disable-next-line no-unused-vars
 import { motion } from "motion/react";
-
-import { useMotionSafe } from "@hooks/use-motion-pref";
+import { Fragment, useMemo } from "react";
 import "./split-text.css";
 
 /**

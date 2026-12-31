@@ -1,17 +1,17 @@
-import { useEffect, useRef } from "react";
-import toast from "react-hot-toast";
-import { useForm } from "@formspree/react";
-import { useTranslation } from "react-i18next";
-import { IoMail } from "react-icons/io5";
-import { Button, Card, Input, Textarea } from "@design-system";
-import FormField from "../FormField/FormField";
 import {
   FORMSPREE_FORM_ID,
-  MESSAGE_MIN_LENGTH,
   MESSAGE_MAX_LENGTH,
+  MESSAGE_MIN_LENGTH,
   TOAST_DURATION,
   TOAST_POSITION,
 } from "@app/config/constants";
+import { Button, Card, Input, Textarea } from "@design-system";
+import { useForm } from "@formspree/react";
+import { useEffect, useRef } from "react";
+import toast from "react-hot-toast";
+import { useTranslation } from "react-i18next";
+import { IoMail } from "react-icons/io5";
+import FormField from "../FormField/FormField";
 import "./contact-form.css";
 
 const getFieldError = (errors, field) => {

@@ -1,8 +1,7 @@
-import { useEffect, useState } from "react";
+import { usePointerMotion } from "@hooks/use-motion-pref";
 // eslint-disable-next-line no-unused-vars
 import { motion, useMotionValue, useSpring } from "motion/react";
-
-import { usePointerMotion } from "@hooks/use-motion-pref";
+import { useEffect, useState } from "react";
 import "./cursor.css";
 
 /**

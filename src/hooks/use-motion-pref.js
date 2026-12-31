@@ -1,5 +1,5 @@
-import { useSyncExternalStore } from "react";
 import { useReducedMotion } from "motion/react";
+import { useSyncExternalStore } from "react";
 
 /**
  * Motion preference gates.

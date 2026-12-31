@@ -1,125 +1,165 @@
-// eslint-disable-next-line no-unused-vars
-import { motion } from "motion/react";
-import { Trans, useTranslation } from "react-i18next";
-import { FiArrowUp } from "react-icons/fi";
-
+import { RESUME_URL, SOCIAL_LINKS } from "@app/config/constants";
 import { socialLinks } from "@constants/heroData";
-import { navbarData } from "@constants/navbar";
-import { getCurrentYear } from "@/utils/helpers";
+import { projectsData } from "@constants/myProject";
+import { useMotionSafe } from "@hooks/use-motion-pref";
+// eslint-disable-next-line no-unused-vars
+import { motion, useScroll, useTransform } from "motion/react";
+import { useRef, useState } from "react";
+import toast from "react-hot-toast";
+import { useTranslation } from "react-i18next";
+import { FiArrowUp, FiCheck, FiCopy } from "react-icons/fi";
+import { Link } from "react-router-dom";
+import { formatEmailLink, formatWhatsAppLink, getCurrentYear } from "@/utils/helpers";
 import "./footer.css";
-
-const containerVariants = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.08, delayChildren: 0.05 } },
-};
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { type: "spring", stiffness: 160, damping: 22 },
-  },
-};
 
 const Footer = () => {
   const { t } = useTranslation("common");
+  const motionSafe = useMotionSafe();
+  const footerRef = useRef(null);
+  const [copied, setCopied] = useState(false);
+
+  const { scrollYProgress } = useScroll({
+    target: footerRef,
+    offset: ["start end", "end end"],
+  });
+
+  // Dramatic rise & edge-to-edge reveal as the light page hands off to dark
+  const y = useTransform(scrollYProgress, [0, 1], [36, 0]);
+  const wordScale = useTransform(scrollYProgress, [0.2, 1], [0.96, 1]);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(SOCIAL_LINKS.email);
+      setCopied(true);
+      toast.success(t("footer.copiedEmail"));
+      window.setTimeout(() => setCopied(false), 2200);
+    } catch {
+      /* fallback: mailto link remains directly clickable */
+    }
+  };
+
+  const featuredWork = projectsData.slice(0, 4);
 
   return (
-    <footer className="footer" id="footer">
-      <motion.div
-        className="footer__container"
-        variants={containerVariants}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.2 }}
-      >
-        <div className="footer__top">
-          {/* ── Brand column ── */}
-          <motion.div className="footer__col footer__col--brand" variants={fadeUp}>
-            <a
-              href="#home"
-              className="footer__brand"
-              aria-label={t("header.backToTop")}
-            >
-              <span className="footer__monogram" aria-hidden="true">MH</span>
-              <span className="footer__brand-text">
-                <span className="footer__brand-name">{t("header.fullName")}</span>
-                <span className="footer__brand-role">{t("footer.role")}</span>
-              </span>
-            </a>
-
-            <p className="footer__tagline">
-              <Trans
-                i18nKey="footer.tagline"
-                ns="common"
-                components={{ strong: <strong /> }}
-              />
+    <motion.footer
+      ref={footerRef}
+      className="dark-footer"
+      id="footer"
+      style={motionSafe ? { y } : undefined}
+    >
+      <div className="editorial-wrap dark-footer__inner">
+        <div className="dark-footer__top">
+          {/* ── Left: Large Contact Email + Copy + Location ── */}
+          <div className="dark-footer__lead">
+            <div className="dark-footer__email-row">
+              <a
+                href={formatEmailLink(SOCIAL_LINKS.email)}
+                className="dark-footer__email"
+              >
+                {SOCIAL_LINKS.email}
+              </a>
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                className="dark-footer__copy"
+                aria-label={t("footer.copyEmail")}
+                title={t("footer.copyEmail")}
+              >
+                {copied ? <FiCheck aria-hidden="true" /> : <FiCopy aria-hidden="true" />}
+              </button>
+            </div>
+            <p className="dark-footer__location">{t("footer.locationLine")}</p>
+            <p className="dark-footer__copy-note">
+              {t("footer.copyright", { year: getCurrentYear() })} · {t("footer.role")}
             </p>
-          </motion.div>
+          </div>
 
-          {/* ── Navigate column ── */}
-          <motion.nav
-            className="footer__col"
-            aria-label={t("footer.navigate")}
-            variants={fadeUp}
-          >
-            <h3 className="footer__col-title">{t("footer.navigate")}</h3>
-            <ul className="footer__nav">
-              {navbarData.map((item) => (
-                <li key={item.id}>
-                  <a href={item.link} className="footer__nav-link">
-                    {t(`nav.${item.key}`)}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </motion.nav>
+          {/* ── Right: 3-Column Directory (WORK · ELSEWHERE · CONNECT) ── */}
+          <div className="dark-footer__cols">
+            <div className="dark-footer__col">
+              <h3 className="dark-footer__col-title">{t("footer.workTitle")}</h3>
+              <ul className="dark-footer__list">
+                {featuredWork.map((proj) => (
+                  <li key={proj.id}>
+                    <Link to={`/details/${proj.id}`} className="dark-footer__link">
+                      {proj.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-          {/* ── Connect column ── */}
-          <motion.div className="footer__col" variants={fadeUp}>
-            <h3 className="footer__col-title">{t("footer.connect")}</h3>
-            <ul className="footer__socials" aria-label={t("socials.ariaList")}>
-              {socialLinks.map(({ id, Icon, link, key }) => {
-                const name = t(`socials.${key}`);
-                return (
+            <div className="dark-footer__col">
+              <h3 className="dark-footer__col-title">{t("footer.elsewhereTitle")}</h3>
+              <ul className="dark-footer__list" aria-label={t("socials.ariaList")}>
+                {socialLinks.map(({ id, link, key }) => (
                   <li key={id}>
                     <a
                       href={link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="footer__social-link"
-                      aria-label={t("socials.visit", { name })}
+                      className="dark-footer__link"
                     >
-                      <Icon aria-hidden="true" />
-                      <span>{name}</span>
+                      {t(`socials.${key}`)}
                     </a>
                   </li>
-                );
-              })}
-            </ul>
-          </motion.div>
+                ))}
+              </ul>
+            </div>
+
+            <div className="dark-footer__col">
+              <h3 className="dark-footer__col-title">{t("footer.connectTitle")}</h3>
+              <ul className="dark-footer__list">
+                <li>
+                  <a
+                    href={formatEmailLink(SOCIAL_LINKS.email)}
+                    className="dark-footer__link"
+                  >
+                    Email
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={formatWhatsAppLink(SOCIAL_LINKS.whatsapp)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="dark-footer__link"
+                  >
+                    WhatsApp
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={RESUME_URL}
+                    download
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="dark-footer__link"
+                  >
+                    {t("header.resume")} (PDF)
+                  </a>
+                </li>
+                <li>
+                  <a href="#home" className="dark-footer__link dark-footer__top-link">
+                    <span>{t("footer.backToTop")}</span>
+                    <FiArrowUp aria-hidden="true" />
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
         </div>
+      </div>
 
-        <div className="footer__divider" aria-hidden="true" />
-
-        <motion.div className="footer__bottom" variants={fadeUp}>
-          <p className="footer__copy">
-            {t("footer.copyright", { year: getCurrentYear() })}
-          </p>
-
-          <a
-            href="#home"
-            className="footer__top-btn"
-            aria-label={t("footer.backToTop")}
-            title={t("footer.backToTop")}
-          >
-            <FiArrowUp aria-hidden="true" />
-            <span>{t("footer.backToTop")}</span>
-          </a>
-        </motion.div>
+      {/* ── Edge-to-Edge Oversized Brand Wordmark ── */}
+      <motion.div
+        className="dark-footer__wordmark-wrap"
+        style={motionSafe ? { scale: wordScale } : undefined}
+        aria-hidden="true"
+      >
+        <p className="dark-footer__wordmark">MOMEN HESHAM</p>
       </motion.div>
-    </footer>
+    </motion.footer>
   );
 };
 

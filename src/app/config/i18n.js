@@ -1,10 +1,10 @@
-import i18n from "i18next";
-import { initReactI18next } from "react-i18next";
+import arCommon from "@locales/ar/common.json";
+import arPortfolio from "@locales/ar/portfolio.json";
 
 import enCommon from "@locales/en/common.json";
 import enPortfolio from "@locales/en/portfolio.json";
-import arCommon from "@locales/ar/common.json";
-import arPortfolio from "@locales/ar/portfolio.json";
+import i18n from "i18next";
+import { initReactI18next } from "react-i18next";
 
 export const LANGUAGE_STORAGE_KEY = "language";
 export const DEFAULT_LANGUAGE = "en";

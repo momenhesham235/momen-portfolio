@@ -1,6 +1,6 @@
-import { useRef } from "react";
 // eslint-disable-next-line no-unused-vars
 import { motion, useScroll, useSpring, useTransform } from "motion/react";
+import { useRef } from "react";
 import { FaBriefcase } from "react-icons/fa6";
 import { HiOutlineCalendar } from "react-icons/hi2";
 

@@ -1,6 +1,6 @@
 import { SEO } from "@components/common";
-import { useScrollToTop } from "@hooks/use-scroll-to-top";
 import DetailsProject from "@components/momenPortfolio/ProjectDetails/DetailsProject";
+import { useScrollToTop } from "@hooks/use-scroll-to-top";
 
 const Details = () => {
   useScrollToTop();

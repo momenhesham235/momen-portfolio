@@ -1,6 +1,7 @@
-import { useCallback } from "react";
+import { Section } from "@design-system";
 // eslint-disable-next-line no-unused-vars
 import { motion } from "motion/react";
+import { useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import {
   HiOutlineAcademicCap,
@@ -10,8 +11,6 @@ import {
   HiOutlineDocumentCheck,
   HiOutlineTrophy,
 } from "react-icons/hi2";
-
-import { Section } from "@design-system";
 import "./credentials.css";
 
 /**

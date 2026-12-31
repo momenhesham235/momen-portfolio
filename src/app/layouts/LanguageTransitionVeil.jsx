@@ -1,7 +1,7 @@
-import { createPortal } from "react-dom";
-// eslint-disable-next-line no-unused-vars
-import { motion, AnimatePresence } from "motion/react";
 import useLanguageTransitionStore from "@app/stores/language-transition-store";
+// eslint-disable-next-line no-unused-vars
+import { AnimatePresence, motion } from "motion/react";
+import { createPortal } from "react-dom";
 import "./language-transition-veil.css";
 
 /**

@@ -1,7 +1,8 @@
 // eslint-disable-next-line no-unused-vars
-import { motion, useScroll, useSpring, useTransform, useVelocity } from "motion/react";
+
 
 import { usePointerMotion } from "@hooks/use-motion-pref";
+import { motion, useScroll, useSpring, useTransform, useVelocity } from "motion/react";
 
 /** Scroll speed, px/s, at which the lean reaches its cap. */
 const VELOCITY_CEILING = 2400;

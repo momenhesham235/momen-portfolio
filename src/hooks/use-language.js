@@ -1,6 +1,6 @@
-import { useTranslation } from "react-i18next";
 import { isRTL, SUPPORTED_LANGUAGES } from "@app/config/i18n";
 import useLanguageTransitionStore from "@app/stores/language-transition-store";
+import { useTranslation } from "react-i18next";
 
 const FADE_OUT_MS = 180;
 

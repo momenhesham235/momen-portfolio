@@ -1,184 +1,226 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-// eslint-disable-next-line no-unused-vars
-import { motion, useScroll, useSpring, useTransform } from "motion/react";
-import { useTranslation } from "react-i18next";
-
-import { Section } from "@design-system";
+import { AVATAR_URL } from "@app/config/constants";
 import { experienceData } from "@constants/experience";
 import { useMotionSafe } from "@hooks/use-motion-pref";
-import ExperienceItem from "./ExperienceItem.jsx";
+// eslint-disable-next-line no-unused-vars
+import { AnimatePresence, motion } from "motion/react";
+import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import "./experience.css";
-
-/**
- * One station on the rail. Split into its own component because each dot needs
- * its own `useTransform` off the shared deck progress, and hooks cannot be
- * called from inside a map.
- */
-const RailDot = ({ progress, at }) => {
-  // Lights up just before the matching card pins, so the rail leads the deck
-  // by a hair instead of confirming a change the eye has already made.
-  const range = [at - 0.08, at];
-  const opacity = useTransform(progress, range, [0.3, 1]);
-  const scale = useTransform(progress, range, [0.75, 1.15]);
-
-  return (
-    <motion.span
-      className="exp-rail__dot"
-      style={{ top: `${at * 100}%`, opacity, scale }}
-    />
-  );
-};
-
-/** Resolves a CSS length token like "6rem" or "22px" to pixels. */
-const toPx = (value, remPx) => {
-  const n = parseFloat(value);
-  if (Number.isNaN(n)) return 0;
-  return value.includes("rem") ? n * remPx : n;
-};
-
-/**
- * Is there room to actually stack the deck?
- *
- * A `position: sticky` card taller than the space below the header can never
- * be scrolled: pinning freezes it in place, so everything past the fold inside
- * it becomes unreachable. That is a content-length problem, not a breakpoint
- * one — a long role description breaks a wide desktop just as easily as a
- * phone — so this measures the real cards instead of guessing at a media
- * query, and the deck falls back to plain document flow whenever the tallest
- * card would not fit.
- */
-const useDeckFits = (ref, total) => {
-  const [fits, setFits] = useState(true);
-
-  const measure = useCallback(() => {
-    const el = ref.current;
-    if (!el || typeof window === "undefined") return;
-
-    const cards = el.querySelectorAll(".experience-card");
-    if (!cards.length) return;
-
-    let tallest = 0;
-    for (const card of cards) {
-      tallest = Math.max(tallest, card.getBoundingClientRect().height);
-    }
-
-    const remPx = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
-    const styles = getComputedStyle(el);
-    const top = toPx(styles.getPropertyValue("--stack-top"), remPx);
-    const step = toPx(styles.getPropertyValue("--stack-step"), remPx);
-
-    // Worst case is the last card: it carries the largest sticky offset.
-    const offset = top + Math.max(0, total - 1) * step;
-    setFits(tallest + offset + 16 <= window.innerHeight);
-  }, [ref, total]);
-
-  useLayoutEffect(measure, [measure]);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return undefined;
-
-    // Cards reflow on font load, language swap and width change alike, so
-    // observe the element rather than listening for resize alone.
-    const observer = new ResizeObserver(measure);
-    observer.observe(el);
-    window.addEventListener("resize", measure);
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("resize", measure);
-    };
-  }, [ref, measure]);
-
-  return fits;
-};
 
 const Experience = () => {
   const { t } = useTranslation("portfolio");
-  const items = t("experience.items", { returnObjects: true }) || [];
-
-  const stackRef = useRef(null);
-
-  /**
-   * Progress across the whole deck, tracked on the container rather than on
-   * the individual cards — the cards are `position: sticky`, and a pinned
-   * element's measured offset stops reporting its flow position, so a
-   * per-card tracker would freeze the moment the card pinned.
-   *
-   * `end start` (not `end end`) is what makes the range map cleanly onto the
-   * cards: progress then runs 0 → 1 over exactly the deck's own height, so
-   * card N pins at roughly N / total.
-   */
-  const { scrollYProgress: deckProgress } = useScroll({
-    target: stackRef,
-    offset: ["start start", "end start"],
-  });
-
-  /* The rail reads the same progress the cards do, smoothed — an unsprung fill
-     tracks the scroll wheel's own jitter and reads as a glitch rather than a
-     line being drawn. */
-  const railFill = useSpring(deckProgress, {
-    stiffness: 120,
-    damping: 30,
-    restDelta: 0.001,
-  });
-
   const motionSafe = useMotionSafe();
-  const total = experienceData.length;
+  const localeItems = t("experience.items", { returnObjects: true }) || [];
 
-  /* When the deck cannot pin safely the cards revert to normal flow, and the
-     depth cues have to go with them: a shrinking, dimming card that is not
-     being covered by anything just looks broken. */
-  const stacked = useDeckFits(stackRef, total) && motionSafe;
+  // Match locale items cleanly by `id`
+  const entries = experienceData.map((meta) => {
+    const localized = localeItems.find((item) => item.id === meta.id) || {};
+    return { ...meta, ...localized };
+  });
+
+  const [activeIndex, setActiveIndex] = useState(0);
+  const current = entries[activeIndex] || entries[0];
 
   return (
-    <Section
+    <section
       id="experience"
-      className="experience"
-      eyebrow={t("experience.eyebrow")}
-      heading={t("experience.heading")}
-      subtitle={t("experience.subtitle")}
+      className="exp-section"
+      aria-labelledby="experience-heading"
     >
-      <div
-        className={`exp-stack${stacked ? "" : " exp-stack--flat"}`}
-        role="list"
-        ref={stackRef}
-      >
-        {/* Progress rail. Purely a readout of the deck's own scroll, so it is
-            hidden from assistive tech — the cards already carry the sequence
-            in their "01 / 04" step markers. */}
-        {stacked && (
-          <div className="exp-rail" aria-hidden="true">
-            <span className="exp-rail__track" />
-            <motion.span
-              className="exp-rail__fill"
-              style={{ scaleY: railFill }}
-            />
-            {experienceData.map((entry, index) => (
-              <RailDot
-                key={entry.id}
-                progress={railFill}
-                /* Card N pins at roughly N / total — the same slicing the
-                   cards use for their own shrink-and-dim. */
-                at={index / total}
-              />
-            ))}
-          </div>
-        )}
+      <div className="editorial-wrap exp-inner">
+        <header className="exp-header">
+          <span className="eyebrow">{t("experience.eyebrow")}</span>
+          <h2 id="experience-heading" className="exp-heading">
+            {t("experience.heading")}
+          </h2>
+          <p className="exp-subtitle">{t("experience.subtitle")}</p>
+        </header>
 
-        {experienceData.map((entry, index) => (
-          <ExperienceItem
-            key={entry.id}
-            entry={entry}
-            item={items[index] || {}}
-            index={index}
-            total={total}
-            deckProgress={deckProgress}
-            stacked={stacked}
-            currentLabel={t("experience.currentLabel")}
-          />
-        ))}
+        {/* ── Role Stepper Pills (Desktop & Mobile) ── */}
+        <div
+          className="exp-tabs"
+          role="tablist"
+          aria-label={t("experience.eyebrow")}
+        >
+          {entries.map((entry, index) => {
+            const isActive = index === activeIndex;
+            return (
+              <button
+                key={entry.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => setActiveIndex(index)}
+                className={`exp-tab${isActive ? " exp-tab--active" : ""}`}
+              >
+                <span className="exp-tab__mono" aria-hidden="true">
+                  {entry.logo ? (
+                    <img
+                      src={entry.logo}
+                      alt=""
+                      className="exp-tab__logo"
+                      width="28"
+                      height="28"
+                    />
+                  ) : (
+                    entry.monogram
+                  )}
+                </span>
+                <span className="exp-tab__name">{entry.shortName}</span>
+                <span className="exp-tab__period">{entry.startDate}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* ── Mobile Dotted Connector ── */}
+        <div className="exp-mobile-connector" aria-hidden="true">
+          <span className="exp-mobile-connector__line" />
+        </div>
+
+        {/* ── 3-Column Connected Node Diagram ── */}
+        <div className="exp-diagram">
+          {/* Left Card: Role / Org / Period + Real Deliverables */}
+          <div className="exp-card-col">
+            <AnimatePresence mode="wait">
+              <motion.article
+                key={current.id}
+                className="exp-detail-card"
+                initial={motionSafe ? { opacity: 0, y: 12 } : false}
+                animate={{ opacity: 1, y: 0 }}
+                exit={motionSafe ? { opacity: 0, y: -10 } : undefined}
+                transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+              >
+                <dl className="exp-detail-rows">
+                  <div className="exp-detail-row">
+                    <dt>{t("experience.roleLabel")}</dt>
+                    <dd className="exp-detail-row__strong">{current.title}</dd>
+                  </div>
+                  <div className="exp-detail-row">
+                    <dt>{t("experience.orgLabel")}</dt>
+                    <dd>{current.company}</dd>
+                  </div>
+                  <div className="exp-detail-row">
+                    <dt>{t("experience.periodLabel")}</dt>
+                    <dd>
+                      {current.startDate} – {current.endDate}
+                      {current.location ? ` · ${current.location}` : ""}
+                    </dd>
+                  </div>
+                </dl>
+
+                {current.summary && (
+                  <p className="exp-detail-summary">{current.summary}</p>
+                )}
+
+                {current.description?.length > 0 && (
+                  <ul className="exp-detail-bullets">
+                    {current.description.map((bullet) => (
+                      <li key={bullet}>{bullet}</li>
+                    ))}
+                  </ul>
+                )}
+
+                {current.tech?.length > 0 && (
+                  <ul className="exp-detail-tech" aria-label="Technologies used">
+                    {current.tech.map((tech) => (
+                      <li key={tech} className="exp-tech-chip">
+                        {tech}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </motion.article>
+            </AnimatePresence>
+          </div>
+
+          {/* Center Column: Portrait Node + Curved SVG Connector Lines */}
+          <div className="exp-node-col" aria-hidden="true">
+            <svg
+              className="exp-connectors"
+              viewBox="0 0 220 220"
+              fill="none"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <title>Experience connection paths</title>
+              {/* Three curved paths fanning from center portrait leftwards */}
+              <path
+                d="M 110 110 C 60 110, 52 44, 0 44"
+                className="exp-connectors__path"
+              />
+              <path
+                d="M 110 110 L 0 110"
+                className="exp-connectors__path"
+              />
+              <path
+                d="M 110 110 C 60 110, 52 176, 0 176"
+                className="exp-connectors__path"
+              />
+              {/* Rightwards path to organization mark card */}
+              <path
+                d="M 110 110 L 220 110"
+                className="exp-connectors__path"
+              />
+            </svg>
+
+            <div className="exp-avatar-node">
+              <img
+                src={AVATAR_URL}
+                alt=""
+                className="exp-avatar-node__img"
+                width="76"
+                height="76"
+                loading="lazy"
+              />
+            </div>
+          </div>
+
+          {/* Right Column: Active Organization Brand & Metric Card */}
+          <div className="exp-brand-col">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={`brand-${current.id}`}
+                className={`exp-brand-card exp-brand-card--${current.accentTone}`}
+                initial={motionSafe ? { opacity: 0, scale: 0.96 } : false}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={motionSafe ? { opacity: 0, scale: 0.96 } : undefined}
+                transition={{ duration: 0.26, ease: [0.16, 1, 0.3, 1] }}
+              >
+                <span className="exp-brand-card__badge">
+                  {current.current
+                    ? t("experience.currentLabel")
+                    : t("experience.completedLabel")}
+                </span>
+
+                <div className="exp-brand-card__monogram" aria-hidden="true">
+                  {current.logo ? (
+                    <img
+                      src={current.logo}
+                      alt=""
+                      className="exp-brand-card__logo"
+                      width="96"
+                      height="96"
+                    />
+                  ) : (
+                    current.monogram
+                  )}
+                </div>
+
+                <div className="exp-brand-card__info">
+                  <strong className="exp-brand-card__name">
+                    {current.company}
+                  </strong>
+                  <span className="exp-brand-card__metric">
+                    {current.deliverableMetric}
+                  </span>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+        </div>
       </div>
-    </Section>
+    </section>
   );
 };
 

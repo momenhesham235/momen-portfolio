@@ -1,11 +1,11 @@
+import { THEME_DARK, THEME_LIGHT, THEME_STORAGE_KEY } from "@app/config/constants";
 import { create } from "zustand";
-import { persist, createJSONStorage } from "zustand/middleware";
-import { THEME_STORAGE_KEY, THEME_DARK, THEME_LIGHT } from "@app/config/constants";
+import { createJSONStorage, persist } from "zustand/middleware";
 
 const useThemeStore = create(
   persist(
     (set, get) => ({
-      theme: THEME_DARK,
+      theme: THEME_LIGHT,
       isHydrated: false,
 
       setTheme: (newTheme) => {

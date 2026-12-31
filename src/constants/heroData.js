@@ -1,6 +1,6 @@
+import { next, nodejs, react, typescript } from "@assets";
 import { FaFacebook, FaGithub, FaLinkedin, FaXTwitter } from "react-icons/fa6";
 import { TbBrandLeetcode } from "react-icons/tb";
-import { react, typescript, next, nodejs } from "@assets";
 
 /**
  * Headline stack shown as chips under the hero bio — the shortlist a recruiter

@@ -1,0 +1,260 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   DOTTED MAP — VERIFIED MILESTONES & RECOGNITION
+   Crisp SVG dot-matrix world map with pulsing pins and layered tilted cards.
+───────────────────────────────────────────────────────────────────────────── */
+
+.map-section {
+  padding-block: var(--section-gap);
+  overflow: clip;
+}
+
+.map-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1.75rem, 3.5vw, 2.75rem);
+}
+
+.map-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.65rem;
+  max-width: 640px;
+}
+
+.map-heading {
+  font-size: clamp(1.9rem, 3.6vw, 2.85rem);
+  font-weight: 700;
+  color: var(--title-color);
+}
+
+.map-subtitle {
+  font-size: 0.96rem;
+  color: var(--subtitle-color);
+  line-height: 1.6;
+}
+
+/* ── Desktop Map Canvas + Layered Cards ── */
+.map-canvas {
+  position: relative;
+  width: 100%;
+  min-height: 520px;
+  border-radius: var(--radius-2xl);
+  background: var(--bg-primary-color);
+  display: grid;
+  place-items: center;
+}
+
+.map-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  opacity: 0.85;
+}
+
+.map-svg__dot {
+  fill: var(--border-strong);
+}
+
+.map-svg__pulse {
+  fill: rgba(17, 17, 19, 0.12);
+  transition: r 0.3s ease;
+}
+
+.dark .map-svg__pulse {
+  fill: rgba(255, 255, 255, 0.14);
+}
+
+.map-svg__pulse--active {
+  fill: rgba(17, 17, 19, 0.2);
+}
+
+.dark .map-svg__pulse--active {
+  fill: rgba(255, 255, 255, 0.24);
+}
+
+.map-svg__pin {
+  fill: var(--subtitle-color);
+}
+
+.map-svg__pin--active {
+  fill: var(--title-color);
+}
+
+.map-cards-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.map-card {
+  position: absolute;
+  transform: translate(-50%, -50%) rotate(var(--card-tilt, 0deg));
+  width: clamp(230px, 23vw, 280px);
+  text-align: start;
+  padding: 1rem 1.05rem;
+  border-radius: var(--radius-lg);
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  z-index: 2;
+  transition:
+    transform 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.32s ease,
+    border-color 0.25s ease;
+}
+
+.map-card:hover {
+  z-index: 12;
+  transform: translate(-50%, -50%) rotate(0deg) scale(1.03);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-lg);
+}
+
+.map-card--active {
+  z-index: 15;
+  border-color: var(--title-color);
+  box-shadow: var(--shadow-lg);
+}
+
+.map-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.map-card__badge {
+  padding: 0.18rem 0.55rem;
+  border-radius: var(--radius-full);
+  background: var(--surface-sunken);
+  border: 1px solid var(--border-color);
+  font-size: 0.67rem;
+  font-weight: 600;
+  color: var(--title-color);
+}
+
+.map-card__code {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--muted-color);
+}
+
+.map-card__title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--title-color);
+}
+
+.map-card__summary {
+  font-size: 0.77rem;
+  line-height: 1.48;
+  color: var(--subtitle-color);
+}
+
+.map-card__foot {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  padding-top: 0.35rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.map-card__metric {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--title-color);
+}
+
+.map-card__loc {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.7rem;
+  color: var(--muted-color);
+}
+
+/* ── Mobile Recomposition (Hidden on Desktop) ── */
+.map-mobile {
+  display: none;
+}
+
+.map-honest-note {
+  font-size: 0.76rem;
+  color: var(--muted-color);
+  text-align: center;
+}
+
+@media (max-width: 920px) {
+  .map-canvas {
+    display: none;
+  }
+
+  .map-mobile {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .map-mobile__backdrop {
+    width: 100%;
+    max-width: 440px;
+    opacity: 0.75;
+  }
+
+  .map-mobile__card {
+    width: 100%;
+    max-width: 440px;
+    border-radius: var(--radius-xl);
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-md);
+    padding: 1.15rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .map-mobile__controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .map-mobile__nav {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-full);
+    background: var(--card-bg);
+    border: 1px solid var(--border-strong);
+    display: grid;
+    place-items: center;
+    color: var(--title-color);
+  }
+
+  .map-mobile__dots {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .map-mobile__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: var(--radius-full);
+    background: var(--border-strong);
+    transition: width 0.2s ease, background-color 0.2s ease;
+  }
+
+  .map-mobile__dot--active {
+    width: 22px;
+    background: var(--title-color);
+  }
+}

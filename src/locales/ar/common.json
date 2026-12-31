@@ -1,46 +1,51 @@
 {
   "nav": {
-    "home":        "الرئيسية",
-    "bio":         "نبذة",
-    "projects":    "المشاريع",
-    "experience":  "الخبرة",
-    "skills":      "المهارات",
-    "credentials": "الشهادات",
-    "contact":     "التواصل"
+    "home":       "الرئيسية",
+    "projects":   "الأعمال",
+    "experience": "الخبرة",
+    "skills":     "الأدوات",
+    "milestones": "الإنجازات",
+    "contact":    "التواصل"
   },
   "header": {
-    "brand":           "مؤمن",
-    "fullName":        "مؤمن هشام",
-    "resume":          "السيرة الذاتية",
-    "downloadResume":  "تحميل السيرة الذاتية",
-    "toggleLanguage":  "تبديل اللغة",
-    "openMenu":        "فتح قائمة التنقل",
-    "closeMenu":       "إغلاق قائمة التنقل",
-    "backToTop":       "مؤمن هشام — للأعلى"
+    "brand":          "مؤمن هشام",
+    "fullName":       "مؤمن هشام",
+    "contactPill":    "تواصل",
+    "menuPill":       "القائمة",
+    "resume":         "السيرة الذاتية",
+    "downloadResume": "تحميل السيرة الذاتية",
+    "toggleLanguage": "تبديل اللغة",
+    "openMenu":       "فتح قائمة التنقل",
+    "closeMenu":      "إغلاق قائمة التنقل",
+    "backToTop":      "مؤمن هشام — للأعلى"
   },
   "footer": {
-    "tagline":   "صُنع بـ ❤️ بواسطة <strong>مؤمن هشام</strong> — شكراً لزيارتك!",
-    "copyright": "© {{year}} جميع الحقوق محفوظة.",
-    "role":      "مهندس واجهات أمامية",
-    "navigate":  "تصفّح",
-    "connect":   "تواصل",
-    "backToTop": "العودة إلى الأعلى"
+    "workTitle":      "الأعمال",
+    "elsewhereTitle": "روابط",
+    "connectTitle":   "تواصل",
+    "locationLine":   "مصر (عن بُعد) · +20 106 274 9282 · متاح للفرص الجديدة",
+    "copyEmail":      "نسخ البريد الإلكتروني",
+    "copiedEmail":    "تم نسخ البريد الإلكتروني",
+    "role":           "مهندس برمجيات | أبني منتجات رقمية قابلة للتوسع",
+    "backToTop":      "العودة للأعلى",
+    "copyright":      "© {{year}} مؤمن هشام"
   },
   "socials": {
-    "ariaList":  "حسابات التواصل الاجتماعي",
-    "visit":     "زيارة {{name}}",
-    "facebook":  "فيسبوك",
-    "x":         "إكس",
-    "github":    "جيت هاب",
-    "linkedin":  "لينكدإن",
-    "leetcode":  "ليتكود"
+    "ariaList": "حسابات التواصل الاجتماعي",
+    "visit":    "زيارة {{name}}",
+    "facebook": "فيسبوك",
+    "x":        "إكس",
+    "github":   "جيت هاب",
+    "linkedin": "لينكدإن",
+    "leetcode": "ليتكود"
   },
   "theme": {
     "switchToLight": "التبديل إلى الوضع الفاتح",
     "switchToDark":  "التبديل إلى الوضع الداكن"
   },
   "splash": {
-    "loading": "جارٍ تحميل الموقع"
+    "loading": "جارٍ تحميل الموقع",
+    "tagline": "أبني منتجات رقمية قابلة للتوسع"
   },
   "a11y": {
     "skipToContent": "تخطي إلى المحتوى الرئيسي"

@@ -1,16 +1,15 @@
-import { useRef } from "react";
-// eslint-disable-next-line no-unused-vars
-import { motion, useScroll, useTransform } from "motion/react";
-import { Link } from "react-router-dom";
-import { useTranslation } from "react-i18next";
-import { FaGithub } from "react-icons/fa6";
-import { HiArrowUpRight } from "react-icons/hi2";
-import { IoIosLink } from "react-icons/io";
-
 import { fadeInUp } from "@app/config/animation-variants";
 import { getProjectDetailsRoute } from "@app/routes/paths.js";
 import { useMotionSafe } from "@hooks/use-motion-pref";
 import { useTilt } from "@hooks/use-tilt";
+// eslint-disable-next-line no-unused-vars
+import { motion, useScroll, useTransform } from "motion/react";
+import { useRef } from "react";
+import { useTranslation } from "react-i18next";
+import { FaGithub } from "react-icons/fa6";
+import { HiArrowUpRight } from "react-icons/hi2";
+import { IoIosLink } from "react-icons/io";
+import { Link } from "react-router-dom";
 import { truncateText } from "@/utils/helpers";
 
 import "./projectCard.css";

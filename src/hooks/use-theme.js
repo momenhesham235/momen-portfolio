@@ -1,5 +1,5 @@
-import { useEffect } from "react";
 import useThemeStore from "@app/stores/theme-store";
+import { useEffect } from "react";
 
 /**
  * Custom hook to use theme from Zustand store

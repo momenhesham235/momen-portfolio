@@ -1,7 +1,7 @@
-import { Link, useRouteError } from "react-router-dom";
-import { useTranslation } from "react-i18next";
 // eslint-disable-next-line no-unused-vars
 import { motion } from "motion/react";
+import { useTranslation } from "react-i18next";
+import { Link, useRouteError } from "react-router-dom";
 import "./error-boundary.css";
 
 const containerVariants = {

@@ -1,5 +1,5 @@
+import { SITE_DESCRIPTION, SITE_IMAGE, SITE_NAME, SITE_URL } from "@app/config/constants";
 import { useEffect } from "react";
-import { SITE_NAME, SITE_DESCRIPTION, SITE_URL, SITE_IMAGE } from "@app/config/constants";
 
 /**
  * SEO Component
