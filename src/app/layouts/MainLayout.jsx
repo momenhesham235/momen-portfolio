@@ -5,7 +5,6 @@ import {
   Grain,
   Header,
   ScrollToTop,
-  SkewScroll,
   SkipLink,
 } from "@components/common";
 // eslint-disable-next-line no-unused-vars
@@ -62,26 +61,24 @@ const MainLayout = () => {
         )}
 
         <main className="main-content" id="main-content">
-          <SkewScroll>
-            {/*
-              `popLayout` is what makes the shared project image work: the
-              outgoing page is lifted out of flow but stays mounted, so Motion
-              can measure it and fly the matching `layoutId` from its box into
-              the new one. `wait` would finish the exit before the details page
-              existed and there would be nothing to hand off from.
-            */}
-            <AnimatePresence mode="popLayout" initial={false}>
-              <motion.div
-                key={pathname}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-              >
-                {outlet}
-              </motion.div>
-            </AnimatePresence>
-          </SkewScroll>
+          {/*
+            `popLayout` is what makes the shared project image work: the
+            outgoing page is lifted out of flow but stays mounted, so Motion
+            can measure it and fly the matching `layoutId` from its box into
+            the new one. Keeping this wrapper free of CSS transforms preserves
+            `position: sticky` inside long showcase sections like Selected Work.
+          */}
+          <AnimatePresence mode="popLayout" initial={false}>
+            <motion.div
+              key={pathname}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+            >
+              {outlet}
+            </motion.div>
+          </AnimatePresence>
         </main>
 
         <Toaster position={TOAST_POSITION} toastOptions={toastOptions} />

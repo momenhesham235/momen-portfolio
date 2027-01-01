@@ -20,10 +20,12 @@
   },
   "projects": {
     "eyebrow":       "Selected work",
-    "heading":       "Six shipped builds, from UI to full-stack.",
-    "subtitle":      "Real web applications I architected and shipped — each framed around the engineering problem, technical approach, and verified outcome.",
-    "caseStudyLink": "Full case study",
-    "github":        "GitHub",
+    "heading":       "Selected work",
+    "subtitle":      "Six shipped builds, from UI to full-stack.",
+    "scrollHint":    "SCROLL · OR TAP A PROJECT",
+    "caseStudyLink": "Read the case study",
+    "readCaseShort": "Read case",
+    "github":        "Code",
     "liveDemo":      "Live demo",
     "labels": {
       "problem":        "Problem",
