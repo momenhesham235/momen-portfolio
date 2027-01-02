@@ -13,15 +13,6 @@ import {
   twitter,
 } from "@assets";
 
-export const optionsSelect = [
-  { value: "all" },
-  { value: "react" },
-  { value: "fullstack" },
-  { value: "next" },
-  { value: "js" },
-  { value: "html" },
-];
-
 export const projectsData = [
   {
     id: 6,

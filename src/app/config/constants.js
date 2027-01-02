@@ -1,23 +1,10 @@
 /**
  * Application-wide constants
- * Centralized configuration for magic numbers, URLs, and app settings.
+ * Centralized configuration for URLs, forms, theme, and meta settings.
  */
 
-// Pagination
-export const PROJECTS_PER_PAGE = 6;
-export const PROJECTS_LOAD_MORE_INCREMENT = 6;
-
 // Animation
-export const ANIMATION_DURATION = {
-  fast: 200,
-  normal: 300,
-  slow: 500,
-};
-
 export const ANIMATION_STAGGER_DELAY = 0.08;
-
-// Intersection Observer
-export const LAZY_IMAGE_THRESHOLD = 0.15;
 
 // Form
 export const FORMSPREE_FORM_ID = "mdkqrlvy";

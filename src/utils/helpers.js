@@ -3,17 +3,6 @@
  */
 
 /**
- * Truncate text to a specified length
- * @param {string} text - The text to truncate
- * @param {number} maxLength - Maximum length before truncation
- * @returns {string} Truncated text with ellipsis
- */
-export const truncateText = (text, maxLength = 100) => {
-  if (!text || text.length <= maxLength) return text;
-  return text.substring(0, maxLength) + "...";
-};
-
-/**
  * Format phone number for WhatsApp link
  * @param {string} phone - Phone number
  * @returns {string} Formatted WhatsApp URL
