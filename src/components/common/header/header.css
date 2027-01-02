@@ -270,6 +270,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 0.75rem;
   padding-top: 0.9rem;
   border-top: 1px solid var(--border-color);
@@ -285,19 +286,21 @@
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  padding: 0.62rem 1.05rem;
+  padding: 0.62rem 0.85rem;
   border-radius: var(--radius-full);
   background: var(--title-color);
   color: var(--bg-primary-color);
-  font-size: 0.82rem;
+  font-size: 0.76rem;
   font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 /* ── Breakpoints ── */
 @media (max-width: 900px) {
   .header__nav,
   .header__contact-pill,
-  .header__theme-btn {
+  .header__actions > .header__theme-btn {
     display: none;
   }
 

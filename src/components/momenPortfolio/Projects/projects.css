@@ -35,7 +35,7 @@
 .work-cards {
   display: flex;
   flex-direction: column;
-  gap: clamp(2.25rem, 4.5vw, 3.5rem);
+  gap: clamp(0.85rem, 1.8vw, 1.25rem);
   width: 100%;
   max-width: 500px;
 }
@@ -46,16 +46,14 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  opacity: 0.68;
   transform-origin: center center;
-  transition:
-    opacity 0.35s ease,
-    filter 0.35s ease;
+  will-change: transform, opacity;
+  z-index: 1;
 }
 
 .work-folder--active {
   --folder-bg: #1c1c20;
-  opacity: 1;
+  z-index: 3;
 }
 
 /* Top row holding the protruding folder tab + Demo/Code links */
@@ -471,7 +469,7 @@
 
   .work-folder {
     --folder-bg: #1c1c20;
-    opacity: 1;
+    opacity: 1 !important;
     transform: none !important;
   }
 

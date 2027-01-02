@@ -1,4 +1,4 @@
-import { AVATAR_URL, RESUME_URL } from "@app/config/constants";
+import { AVATAR_SRC_SET, AVATAR_URL, RESUME_URL } from "@app/config/constants";
 import { useMotionSafe } from "@hooks/use-motion-pref";
 // eslint-disable-next-line no-unused-vars
 import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
@@ -166,12 +166,14 @@ const Hero = () => {
             <div className="hero-portrait__frame">
               <img
                 src={AVATAR_URL}
+                srcSet={AVATAR_SRC_SET}
+                sizes="(max-width: 720px) 100vw, 368px"
                 alt={`${t("hero.firstName")} ${t("hero.lastName")} — ${t("hero.roleTitle")}`}
                 className="hero-portrait__img"
                 loading="eager"
                 fetchPriority="high"
-                width="360"
-                height="440"
+                width="720"
+                height="720"
               />
             </div>
           </motion.div>

@@ -57,6 +57,8 @@ const Experience = () => {
                   {entry.logo ? (
                     <img
                       src={entry.logo}
+                      srcSet={entry.logoSrcSet}
+                      sizes="28px"
                       alt=""
                       className="exp-tab__logo"
                       width="28"
@@ -197,6 +199,8 @@ const Experience = () => {
                   {current.logo ? (
                     <img
                       src={current.logo}
+                      srcSet={current.logoSrcSet}
+                      sizes="96px"
                       alt=""
                       className="exp-brand-card__logo"
                       width="96"

@@ -1,11 +1,11 @@
 import { RESUME_URL, SOCIAL_LINKS } from "@app/config/constants";
+import { showSuccessToast } from "@app/config/toast";
 import { socialLinks } from "@constants/heroData";
 import { projectsData } from "@constants/myProject";
 import { useMotionSafe } from "@hooks/use-motion-pref";
 // eslint-disable-next-line no-unused-vars
 import { motion, useScroll, useTransform } from "motion/react";
 import { useRef, useState } from "react";
-import toast from "react-hot-toast";
 import { useTranslation } from "react-i18next";
 import { FiArrowUp, FiCheck, FiCopy } from "react-icons/fi";
 import { Link } from "react-router-dom";
@@ -31,7 +31,7 @@ const Footer = () => {
     try {
       await navigator.clipboard.writeText(SOCIAL_LINKS.email);
       setCopied(true);
-      toast.success(t("footer.copiedEmail"));
+      await showSuccessToast(t("footer.copiedEmail"));
       window.setTimeout(() => setCopied(false), 2200);
     } catch {
       /* fallback: mailto link remains directly clickable */

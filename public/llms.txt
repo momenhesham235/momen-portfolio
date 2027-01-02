@@ -1,0 +1,21 @@
+# Momen Hesham Portfolio
+
+> Software engineer portfolio focused on scalable web and mobile products, production experience, selected case studies, and verified milestones.
+
+## Primary pages
+
+- [Portfolio home](https://momen-portfolio-ten.vercel.app/): Overview, selected work, experience, skills, milestones, and contact information.
+- [Selected work](https://momen-portfolio-ten.vercel.app/#projects): Case studies for React, TypeScript, Next.js, MERN, and Vanilla JavaScript projects.
+- [Experience](https://momen-portfolio-ten.vercel.app/#experience): Production frontend and mobile engineering experience.
+- [Skills](https://momen-portfolio-ten.vercel.app/#skills): Verified frontend, mobile, state-management, backend API, and workflow tools.
+- [Milestones](https://momen-portfolio-ten.vercel.app/#milestones): Production footprints, startup recognition, and academic credentials.
+- [Contact](https://momen-portfolio-ten.vercel.app/#contact): Professional contact and resume links.
+
+## Project case studies
+
+- [E-Commerce With TypeScript](https://momen-portfolio-ten.vercel.app/details/6): React and TypeScript storefront with Redux Toolkit, Zod validation, and persistent cart state.
+- [MERN Stack Twitter](https://momen-portfolio-ten.vercel.app/details/4): Full-stack MERN social platform with JWT authentication, REST APIs, and TanStack Query.
+- [Airbnb Project](https://momen-portfolio-ten.vercel.app/details/3): Next.js App Router booking explorer with server rendering and Tailwind CSS.
+- [E-Commerce With JavaScript](https://momen-portfolio-ten.vercel.app/details/5): React storefront with Zustand, Axios, and dynamic cart management.
+- [Product Management System](https://momen-portfolio-ten.vercel.app/details/2): Vanilla JavaScript CRUD inventory tool with LocalStorage persistence.
+- [Leno Website](https://momen-portfolio-ten.vercel.app/details/1): Responsive semantic agency landing page built with CSS Grid and Flexbox.

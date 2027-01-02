@@ -1,8 +1,8 @@
 import { milestonesData } from "@constants/milestones";
 import { useMotionSafe } from "@hooks/use-motion-pref";
 // eslint-disable-next-line no-unused-vars
-import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
-import { useMemo, useRef, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { FiChevronLeft, FiChevronRight, FiMapPin } from "react-icons/fi";
 import "./milestones.css";
@@ -57,53 +57,12 @@ const buildMapDots = () => {
   return dots;
 };
 
-const MilestoneCard = ({ item, isActive, onSelect, index, scrollProgress, motionSafe }) => {
-  // Subtle staggered vertical parallax on desktop as the section moves through view
-  const depth = (index % 2 === 0 ? -16 : 16);
-  const y = useTransform(scrollProgress, [0, 1], [depth, -depth]);
-
-  return (
-    <motion.button
-      type="button"
-      onClick={() => onSelect(index)}
-      className={`map-card${isActive ? " map-card--active" : ""}`}
-      style={{
-        left: `${item.cardOffset.x}%`,
-        top: `${item.cardOffset.y}%`,
-        "--card-tilt": `${isActive ? 0 : item.tilt}deg`,
-        ...(motionSafe ? { y } : {}),
-      }}
-      aria-pressed={isActive}
-    >
-      <div className="map-card__head">
-        <span className="map-card__badge">{item.badge}</span>
-        <span className="map-card__code">{item.code}</span>
-      </div>
-      <h3 className="map-card__title">{item.title}</h3>
-      <p className="map-card__summary">{item.summary}</p>
-      <div className="map-card__foot">
-        <span className="map-card__metric">{item.metric}</span>
-        <span className="map-card__loc">
-          <FiMapPin aria-hidden="true" />
-          {item.location}
-        </span>
-      </div>
-    </motion.button>
-  );
-};
-
 const Milestones = () => {
   const { t } = useTranslation("portfolio");
   const motionSafe = useMotionSafe();
-  const sectionRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(0);
 
   const dots = useMemo(() => buildMapDots(), []);
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "end start"],
-  });
-
   const activeItem = milestonesData[activeIndex] || milestonesData[0];
 
   const handleStep = (delta) => {
@@ -114,7 +73,6 @@ const Milestones = () => {
 
   return (
     <section
-      ref={sectionRef}
       id="milestones"
       className="map-section"
       aria-labelledby="milestones-heading"
@@ -128,144 +86,141 @@ const Milestones = () => {
           <p className="map-subtitle">{t("milestones.subtitle")}</p>
         </header>
 
-        {/* ── Desktop Dotted Map Canvas with Floating Tilted Cards ── */}
-        <div className="map-canvas">
-          <svg
-            className="map-svg"
-            viewBox="0 0 760 340"
-            role="img"
-            aria-label="Dot-matrix world map showing verified milestone pins"
-          >
-            {dots.map((d) => (
-              <circle
-                key={d.id}
-                cx={d.x}
-                cy={d.y}
-                r="2.1"
-                className="map-svg__dot"
-              />
-            ))}
-
-            {milestonesData.map((item, idx) => {
-              const cx = (item.pin.x / 100) * 760;
-              const cy = (item.pin.y / 100) * 340;
-              const isSelected = idx === activeIndex;
-              return (
-                <g key={item.id}>
-                  <circle
-                    cx={cx}
-                    cy={cy}
-                    r={isSelected ? 12 : 7}
-                    className={`map-svg__pulse${isSelected ? " map-svg__pulse--active" : ""}`}
-                  />
-                  <circle
-                    cx={cx}
-                    cy={cy}
-                    r={isSelected ? 4.5 : 3.2}
-                    className={`map-svg__pin${isSelected ? " map-svg__pin--active" : ""}`}
-                  />
-                </g>
-              );
-            })}
-          </svg>
-
-          {/* Layered tilted cards over the dotted map */}
-          <div className="map-cards-layer">
-            {milestonesData.map((item, idx) => (
-              <MilestoneCard
-                key={item.id}
-                item={item}
-                index={idx}
-                isActive={idx === activeIndex}
-                onSelect={setActiveIndex}
-                scrollProgress={scrollYProgress}
-                motionSafe={motionSafe}
-              />
-            ))}
-          </div>
-        </div>
-
-        {/* ── Mobile Recomposition: Dotted Mini-Map + Interactive Focused Card ── */}
-        <div className="map-mobile">
-          <div className="map-mobile__backdrop" aria-hidden="true">
-            <svg className="map-svg" viewBox="0 0 760 340" aria-hidden="true">
-              <title>Dot-matrix world map</title>
+        {/* ── Dotted Map Backdrop + Centered Active Spotlight Card ── */}
+        <div className="map-stage">
+          <div className="map-stage__backdrop" aria-hidden="true">
+            <svg
+              className="map-svg"
+              viewBox="0 0 760 340"
+              role="img"
+              aria-label="Dot-matrix world map showing verified milestone pins"
+            >
               {dots.map((d) => (
-                <circle key={d.id} cx={d.x} cy={d.y} r="2.2" className="map-svg__dot" />
+                <circle
+                  key={d.id}
+                  cx={d.x}
+                  cy={d.y}
+                  r="2.1"
+                  className="map-svg__dot"
+                />
               ))}
+
               {milestonesData.map((item, idx) => {
                 const cx = (item.pin.x / 100) * 760;
                 const cy = (item.pin.y / 100) * 340;
                 const isSelected = idx === activeIndex;
                 return (
-                  <circle
-                    key={item.id}
-                    cx={cx}
-                    cy={cy}
-                    r={isSelected ? 6 : 3.5}
-                    className={`map-svg__pin${isSelected ? " map-svg__pin--active" : ""}`}
-                  />
+                  <g key={item.id}>
+                    <circle
+                      cx={cx}
+                      cy={cy}
+                      r={isSelected ? 14 : 7}
+                      className={`map-svg__pulse${isSelected ? " map-svg__pulse--active" : ""}`}
+                    />
+                    <circle
+                      cx={cx}
+                      cy={cy}
+                      r={isSelected ? 5 : 3.2}
+                      className={`map-svg__pin${isSelected ? " map-svg__pin--active" : ""}`}
+                    />
+                  </g>
                 );
               })}
             </svg>
           </div>
 
-          <AnimatePresence mode="wait">
-            <motion.article
-              key={activeItem.id}
-              className="map-mobile__card"
-              initial={motionSafe ? { opacity: 0, y: 10 } : false}
-              animate={{ opacity: 1, y: 0 }}
-              exit={motionSafe ? { opacity: 0, y: -8 } : undefined}
-              transition={{ duration: 0.22 }}
-            >
-              <div className="map-card__head">
-                <span className="map-card__badge">{activeItem.badge}</span>
-                <span className="map-card__code">{activeItem.period}</span>
-              </div>
-              <h3 className="map-card__title">{activeItem.title}</h3>
-              <p className="map-card__summary">{activeItem.summary}</p>
-              <div className="map-card__foot">
-                <span className="map-card__metric">{activeItem.metric}</span>
-                <span className="map-card__loc">
-                  <FiMapPin aria-hidden="true" />
-                  {activeItem.location}
-                </span>
-              </div>
-            </motion.article>
-          </AnimatePresence>
+          {/* Centered Featured Milestone Spotlight Card (mirrors video center focal card) */}
+          <div className="map-spotlight-wrap">
+            <AnimatePresence mode="wait">
+              <motion.article
+                key={activeItem.id}
+                className="map-spotlight-card"
+                initial={motionSafe ? { opacity: 0, y: 12, scale: 0.98 } : false}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={motionSafe ? { opacity: 0, y: -10, scale: 0.98 } : undefined}
+                transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+              >
+                <div className="map-card__head">
+                  <span className="map-card__badge">{activeItem.badge}</span>
+                  <span className="map-card__code">
+                    {activeItem.code} · {activeItem.period}
+                  </span>
+                </div>
+                <h3 className="map-spotlight-card__title">{activeItem.title}</h3>
+                <p className="map-spotlight-card__summary">{activeItem.summary}</p>
+                <div className="map-spotlight-card__foot">
+                  <span className="map-card__metric">{activeItem.metric}</span>
+                  <span className="map-card__loc">
+                    <FiMapPin aria-hidden="true" />
+                    {activeItem.location}
+                  </span>
+                </div>
+              </motion.article>
+            </AnimatePresence>
+          </div>
+        </div>
 
-          <div className="map-mobile__controls">
-            <button
-              type="button"
-              onClick={() => handleStep(-1)}
-              className="map-mobile__nav"
-              aria-label="Previous milestone"
-            >
-              <FiChevronLeft aria-hidden="true" />
-            </button>
-
-            <div className="map-mobile__dots">
-              {milestonesData.map((item, idx) => (
+        {/* ── Ordered 01 → 05 Milestone Selector Cards (Zero Overlap) ── */}
+        <ol className="map-ordered-grid">
+          {milestonesData.map((item, idx) => {
+            const isSelected = idx === activeIndex;
+            return (
+              <li key={item.id}>
                 <button
-                  key={item.id}
                   type="button"
                   onClick={() => setActiveIndex(idx)}
-                  className={`map-mobile__dot${idx === activeIndex ? " map-mobile__dot--active" : ""}`}
-                  aria-label={`View ${item.title}`}
-                />
-              ))}
-            </div>
+                  onMouseEnter={() => setActiveIndex(idx)}
+                  className={`map-order-card${isSelected ? " map-order-card--active" : ""}`}
+                  style={{ "--order-tilt": `${idx % 2 === 0 ? -1.2 : 1.2}deg` }}
+                  aria-pressed={isSelected}
+                >
+                  <div className="map-card__head">
+                    <span className="map-order-card__num">{item.code}</span>
+                    <span className="map-card__badge">{item.badge}</span>
+                  </div>
+                  <h3 className="map-order-card__title">{item.title}</h3>
+                  <p className="map-order-card__metric">{item.metric}</p>
+                  <span className="map-card__loc">
+                    <FiMapPin aria-hidden="true" />
+                    {item.location}
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+        </ol>
 
-            <button
-              type="button"
-              onClick={() => handleStep(1)}
-              className="map-mobile__nav"
-              aria-label="Next milestone"
-            >
-              <FiChevronRight aria-hidden="true" />
-            </button>
+        {/* ── Mobile Step Controls ── */}
+        <div className="map-mobile__controls">
+          <button
+            type="button"
+            onClick={() => handleStep(-1)}
+            className="map-mobile__nav"
+            aria-label="Previous milestone"
+          >
+            <FiChevronLeft aria-hidden="true" />
+          </button>
+
+          <div className="map-mobile__dots">
+            {milestonesData.map((item, idx) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setActiveIndex(idx)}
+                className={`map-mobile__dot${idx === activeIndex ? " map-mobile__dot--active" : ""}`}
+                aria-label={`View ${item.title}`}
+              />
+            ))}
           </div>
+
+          <button
+            type="button"
+            onClick={() => handleStep(1)}
+            className="map-mobile__nav"
+            aria-label="Next milestone"
+          >
+            <FiChevronRight aria-hidden="true" />
+          </button>
         </div>
 
         <p className="map-honest-note">{t("milestones.note")}</p>

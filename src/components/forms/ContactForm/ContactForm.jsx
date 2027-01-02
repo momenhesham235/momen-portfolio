@@ -5,10 +5,10 @@ import {
   TOAST_DURATION,
   TOAST_POSITION,
 } from "@app/config/constants";
+import { showSuccessToast } from "@app/config/toast";
 import { Button, Card, Input, Textarea } from "@design-system";
 import { useForm } from "@formspree/react";
 import { useEffect, useRef } from "react";
-import toast from "react-hot-toast";
 import { useTranslation } from "react-i18next";
 import { IoMail } from "react-icons/io5";
 import FormField from "../FormField/FormField";
@@ -16,6 +16,9 @@ import "./contact-form.css";
 
 const getFieldError = (errors, field) => {
   if (!errors) return null;
+  if (typeof errors.getFieldErrors === "function") {
+    return errors.getFieldErrors(field)?.[0]?.message ?? null;
+  }
   const err = Array.from(errors).find((e) => e.field === field);
   return err?.message ?? null;
 };
@@ -24,16 +27,22 @@ const ContactForm = () => {
   const { t } = useTranslation("portfolio");
   const [state, handleSubmit] = useForm(FORMSPREE_FORM_ID);
   const formRef = useRef();
+  const lastSuccessResultRef = useRef();
 
   useEffect(() => {
-    if (state.succeeded) {
-      toast.success(t("contact.form.success"), {
+    if (
+      state.succeeded &&
+      state.result &&
+      state.result !== lastSuccessResultRef.current
+    ) {
+      lastSuccessResultRef.current = state.result;
+      void showSuccessToast(t("contact.form.success"), {
         position: TOAST_POSITION,
         duration: TOAST_DURATION,
       });
       formRef.current?.reset();
     }
-  }, [state.succeeded, t]);
+  }, [state.succeeded, state.result, t]);
 
   return (
     <Card className="contact-form-card">

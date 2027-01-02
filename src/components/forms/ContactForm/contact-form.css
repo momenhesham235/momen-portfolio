@@ -17,3 +17,10 @@
   border-radius: var(--radius-lg);
   font-weight: 600;
 }
+
+.contact-form__submit.ds-btn--primary {
+  width: 100%;
+  min-height: 48px;
+  background: var(--title-color);
+  color: var(--bg-primary-color);
+}

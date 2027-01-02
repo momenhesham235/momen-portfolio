@@ -1,4 +1,4 @@
-import { adexLogo, madkholLogo } from "@assets";
+import { adexLogo, adexLogoSmall, madkholLogo, madkholLogoSmall } from "@assets";
 
 /**
  * Experience entries — ordered newest -> oldest for the editorial showcase.
@@ -10,6 +10,7 @@ export const experienceData = [
     id: 3,
     monogram: "AD",
     logo: adexLogo,
+    logoSrcSet: `${adexLogoSmall} 32w, ${adexLogo} 96w`,
     shortName: "ADEX",
     current: true,
     accentTone: "obsidian",
@@ -27,6 +28,7 @@ export const experienceData = [
     id: 2,
     monogram: "MK",
     logo: madkholLogo,
+    logoSrcSet: `${madkholLogoSmall} 32w, ${madkholLogo} 96w`,
     shortName: "Madkhol",
     current: false,
     accentTone: "slate",

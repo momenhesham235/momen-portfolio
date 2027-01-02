@@ -1,7 +1,7 @@
 import { projectsData } from "@constants/myProject";
 import { useMotionSafe } from "@hooks/use-motion-pref";
 // eslint-disable-next-line no-unused-vars
-import { motion, useScroll, useTransform } from "motion/react";
+import { motion } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { FaGithub } from "react-icons/fa";
@@ -13,15 +13,7 @@ const FolderCard = ({ project, index, isActive, registerRef, t }) => {
   const cardRef = useRef(null);
   const motionSafe = useMotionSafe();
 
-  const { scrollYProgress } = useScroll({
-    target: cardRef,
-    offset: ["start end", "center center"],
-  });
-
-  // Gentle alternating tilt as cards enter, settling straight when centered
-  const baseTilt = index % 2 === 0 ? -2.4 : 2.2;
-  const rotate = useTransform(scrollYProgress, [0, 1], [baseTilt, isActive ? 0 : baseTilt * 0.45]);
-  const y = useTransform(scrollYProgress, [0, 1], [24, 0]);
+  const baseTilt = index % 2 === 0 ? -2.2 : 2.1;
 
   useEffect(() => {
     registerRef(project.id, cardRef.current);
@@ -33,7 +25,16 @@ const FolderCard = ({ project, index, isActive, registerRef, t }) => {
       ref={cardRef}
       data-project-id={project.id}
       className={`work-folder${isActive ? " work-folder--active" : ""}`}
-      style={motionSafe ? { rotate, y } : undefined}
+      animate={
+        motionSafe
+          ? {
+              scale: isActive ? 1.04 : 0.91,
+              rotate: isActive ? 0 : baseTilt,
+              opacity: isActive ? 1 : 0.62,
+            }
+          : undefined
+      }
+      transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
     >
       {/* ── Top Row: Protruding Folder Tab (Left) + Demo & Code Pills (Right) ── */}
       <div className="work-folder__top">
@@ -81,9 +82,13 @@ const FolderCard = ({ project, index, isActive, registerRef, t }) => {
           >
             <img
               src={project.image}
+              srcSet={project.imageSrcSet}
+              sizes="(max-width: 900px) 100vw, 55vw"
               alt={`${project.title} preview`}
               loading={index < 2 ? "eager" : "lazy"}
               className="work-folder__img"
+              width={project.imageWidth}
+              height={project.imageHeight}
             />
           </motion.div>
         </Link>

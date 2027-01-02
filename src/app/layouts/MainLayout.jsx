@@ -9,9 +9,32 @@ import {
 } from "@components/common";
 // eslint-disable-next-line no-unused-vars
 import { AnimatePresence, motion } from "motion/react";
-import { Toaster } from "react-hot-toast";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { useLocation, useOutlet } from "react-router-dom";
 import LanguageTransitionLayer from "./LanguageTransitionLayer";
+
+const LazyToaster = lazy(() =>
+  import("react-hot-toast").then(({ Toaster }) => ({ default: Toaster }))
+);
+
+const ToastHost = () => {
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const handleToastReady = () => setVisible(true);
+    window.addEventListener("mh:toast-ready", handleToastReady, { once: true });
+    return () =>
+      window.removeEventListener("mh:toast-ready", handleToastReady);
+  }, []);
+
+  if (!visible) return null;
+
+  return (
+    <Suspense fallback={null}>
+      <LazyToaster position={TOAST_POSITION} toastOptions={toastOptions} />
+    </Suspense>
+  );
+};
 
 /**
  * Toasts read their colours from the same custom properties as the rest of the
@@ -81,7 +104,7 @@ const MainLayout = () => {
           </AnimatePresence>
         </main>
 
-        <Toaster position={TOAST_POSITION} toastOptions={toastOptions} />
+        <ToastHost />
         <Footer />
         <ScrollToTop />
       </LanguageTransitionLayer>

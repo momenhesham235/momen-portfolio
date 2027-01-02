@@ -44,7 +44,8 @@ export const SITE_IMAGE = `${SITE_URL}Momen_Hesham.png`;
 // Files served from /public. Prefixed with the deploy base so they resolve the
 // same from any route depth — a relative href breaks on /details/:id.
 export const RESUME_URL = `${import.meta.env.BASE_URL}Momen_Hesham_CV.pdf`;
-export const AVATAR_URL = `${import.meta.env.BASE_URL}Momen_Hesham.png`;
+export const AVATAR_URL = `${import.meta.env.BASE_URL}Momen_Hesham-720.webp`;
+export const AVATAR_SRC_SET = `${import.meta.env.BASE_URL}Momen_Hesham-384.webp 384w, ${import.meta.env.BASE_URL}Momen_Hesham-720.webp 720w`;
 
 // Social Links
 export const SOCIAL_LINKS = {

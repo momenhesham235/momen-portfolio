@@ -67,9 +67,13 @@ const DetailsProject = () => {
       >
         <img
           src={project.image}
+          srcSet={project.imageSrcSet}
+          sizes="(max-width: 1240px) 100vw, 1240px"
           alt={`${project.title} project screenshot`}
           loading="eager"
           className="project-details__hero-img"
+          width={project.imageWidth}
+          height={project.imageHeight}
         />
         <div className="project-details__hero-overlay">
           <h1 className="project-details__title">{project.title}</h1>
